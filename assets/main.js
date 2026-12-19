@@ -68,7 +68,7 @@
   updateScrollUI();
 
   // 3. Staggered scroll-triggered reveal animations
-  document.querySelectorAll('.projects-grid, .mini-grid, .edu-grid, .skills-grid, .conf-grid, .testimonial-grid').forEach((grid) => {
+  document.querySelectorAll('.projects-grid, .mini-grid, .impact-grid, .extra-grid, .edu-grid, .skills-grid, .conf-grid, .testimonial-grid').forEach((grid) => {
     const cards = grid.querySelectorAll('.reveal');
     cards.forEach((card, index) => {
       card.style.transitionDelay = `${(index % 4) * 65}ms`;
@@ -128,6 +128,7 @@
       workCards.forEach((card) => {
         const match = target === 'all' || card.dataset.category === target;
         card.classList.toggle('is-hidden', !match);
+        if (match) card.classList.add('is-visible');
       });
     });
   });
