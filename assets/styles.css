@@ -747,9 +747,15 @@ button {
   padding: 12px;
 }
 
-.browser-viewport.viewport-contain img {
+.browser-viewport.viewport-contain img,
+.browser-viewport.viewport-contain-dark img {
   object-fit: contain;
   object-position: center;
+}
+
+.browser-viewport.viewport-contain-dark {
+  background: #111318;
+  padding: 12px;
 }
 
 .work-card:hover .browser-viewport img {
@@ -900,6 +906,10 @@ button {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
   gap: 20px;
+}
+
+.mini-grid.mini-grid-2 {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
 }
 
 .mini-grid-2 {
@@ -1159,6 +1169,12 @@ button {
   background: #0052ff;
   border-color: rgba(0, 82, 255, 0.35);
   padding: 6px;
+}
+
+.exp-logo-hult-img {
+  background: linear-gradient(90deg, #ee4b57 0%, #ed277a 52%, #eb1082 100%);
+  border-color: rgba(235, 16, 130, 0.35);
+  padding: 4px;
 }
 
 .exp-logo-rt,
