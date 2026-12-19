@@ -94,19 +94,56 @@
     revealEls.forEach((el) => el.classList.add('is-visible'));
   }
 
-  // 4. Active navigation link tracking
+  // 4. Floating pill navbar sliding indicator + active section tracking
   const sections = document.querySelectorAll('section[id]');
-  const navLinks = document.querySelectorAll('.nav-links a');
+  const navLinks = Array.from(document.querySelectorAll('.nav-pill-item'));
+  const navSlider = document.getElementById('navSlider');
+  const floatingNav = document.getElementById('floatingNav');
+
+  function moveSliderTo(el) {
+    if (!navSlider || !el) return;
+    const offsetLeft = el.offsetLeft - 7;
+    navSlider.style.width = `${el.offsetWidth}px`;
+    navSlider.style.transform = `translateX(${offsetLeft}px)`;
+  }
+
+  function setActiveNavById(id) {
+    const match = navLinks.find((link) => link.getAttribute('href') === `#${id}`);
+    if (!match) return;
+    navLinks.forEach((link) => link.classList.toggle('active', link === match));
+    moveSliderTo(match);
+  }
+
+  // Hover preview + snap back to active item
+  navLinks.forEach((link) => {
+    link.addEventListener('mouseenter', () => moveSliderTo(link));
+    link.addEventListener('click', () => {
+      navLinks.forEach((l) => l.classList.toggle('active', l === link));
+      moveSliderTo(link);
+    });
+  });
+
+  if (floatingNav) {
+    floatingNav.addEventListener('mouseleave', () => {
+      const currentActive = navLinks.find((l) => l.classList.contains('active')) || navLinks[0];
+      moveSliderTo(currentActive);
+    });
+  }
+
+  // Initial position & resize sync
+  const initActive = navLinks.find((l) => l.classList.contains('active')) || navLinks[0];
+  requestAnimationFrame(() => moveSliderTo(initActive));
+  window.addEventListener('resize', () => {
+    const currentActive = navLinks.find((l) => l.classList.contains('active')) || navLinks[0];
+    moveSliderTo(currentActive);
+  });
 
   if ('IntersectionObserver' in window) {
     const navObserver = new IntersectionObserver(
       (entries) => {
         entries.forEach((entry) => {
           if (entry.isIntersecting) {
-            const id = entry.target.getAttribute('id');
-            navLinks.forEach((link) => {
-              link.classList.toggle('active', link.getAttribute('href') === `#${id}`);
-            });
+            setActiveNavById(entry.target.getAttribute('id'));
           }
         });
       },

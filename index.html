@@ -18,25 +18,20 @@
     <div class="scroll-progress-bar" id="scrollProgressBar"></div>
   </div>
 
-  <!-- Full-Width Sleek Dark Frosted Navigation Bar -->
+  <!-- Floating White Pill Navigation Bar with Sliding Indicator -->
   <header class="site-header" id="siteHeader">
-    <div class="container nav-inner">
-      <ul class="nav-links" id="navLinks">
-        <li><a href="#home">Home</a></li>
-        <li><a href="#projects">Projects</a></li>
-        <li><a href="#about">About</a></li>
-        <li><a href="#experience">Experience</a></li>
-        <li><a href="#education">Education</a></li>
-        <li><a href="#skills">Skills</a></li>
-        <li><a href="#testimonials">Recommendations</a></li>
-      </ul>
-
-      <a href="#contact" class="nav-cta">Contact</a>
-
-      <button class="mobile-toggle" id="mobileToggle" aria-label="Toggle navigation" aria-expanded="false">
-        <i class="bi bi-list" style="font-size: 1.35rem;"></i>
-      </button>
-    </div>
+    <nav class="floating-nav" id="floatingNav" aria-label="Main navigation">
+      <span class="nav-slider" id="navSlider" aria-hidden="true"></span>
+      <a href="#home" class="nav-pill-item active">Home</a>
+      <a href="#projects" class="nav-pill-item">
+        <span>Projects</span>
+        <span class="nav-badge" aria-label="8 projects">8</span>
+      </a>
+      <a href="#about" class="nav-pill-item">About</a>
+      <a href="#experience" class="nav-pill-item">Experience</a>
+      <a href="#education" class="nav-pill-item">Education</a>
+      <a href="#contact" class="nav-pill-item">Contact</a>
+    </nav>
   </header>
 
   <main>
