@@ -27,7 +27,6 @@
       if (!targetEl) return;
 
       e.preventDefault();
-      // Close mobile menu if open
       const header = document.getElementById('siteHeader');
       if (header) header.classList.remove('menu-open');
 
@@ -39,7 +38,7 @@
     });
   });
 
-  // 2. Top scroll progress bar, sticky header state, floating back-to-top & subtle hero portrait parallax
+  // 2. Scroll progress bar, sticky header state, floating back-to-top & hero portrait parallax
   const progressBar = document.getElementById('scrollProgressBar');
   const header = document.getElementById('siteHeader');
   const floatingTopBtn = document.getElementById('floatingTopBtn');
@@ -60,7 +59,7 @@
       floatingTopBtn.classList.toggle('visible', scrollTop > 520);
     }
     if (heroPortraitImg && !prefersReducedMotion && scrollTop < 900) {
-      const shift = Math.min(28, scrollTop * 0.045);
+      const shift = Math.min(26, scrollTop * 0.04);
       heroPortraitImg.style.transform = `translateY(${shift}px) scale(1.03)`;
     }
   }
@@ -68,8 +67,8 @@
   window.addEventListener('scroll', updateScrollUI, { passive: true });
   updateScrollUI();
 
-  // 3. Scroll-triggered reveal animations with subtle grid stagger
-  document.querySelectorAll('.exp-grid, .projects-grid, .certs-grid, .skills-grid, .gallery-4').forEach((grid) => {
+  // 3. Staggered scroll-triggered reveal animations
+  document.querySelectorAll('.projects-grid, .mini-grid, .edu-grid, .skills-grid, .conf-grid, .testimonial-grid').forEach((grid) => {
     const cards = grid.querySelectorAll('.reveal');
     cards.forEach((card, index) => {
       card.style.transitionDelay = `${(index % 4) * 65}ms`;
@@ -87,7 +86,7 @@
           }
         });
       },
-      { threshold: 0.1, rootMargin: '0px 0px -40px 0px' }
+      { threshold: 0.08, rootMargin: '0px 0px -36px 0px' }
     );
 
     revealEls.forEach((el) => revealObserver.observe(el));
@@ -111,31 +110,13 @@
           }
         });
       },
-      { rootMargin: '-35% 0px -55% 0px' }
+      { rootMargin: '-32% 0px -56% 0px' }
     );
 
     sections.forEach((section) => navObserver.observe(section));
   }
 
-  // 5. Project Category Filter
-  const filterButtons = document.querySelectorAll('.filter-btn');
-  const projectCards = document.querySelectorAll('.project-card');
-
-  filterButtons.forEach((btn) => {
-    btn.addEventListener('click', () => {
-      const filter = btn.dataset.filter;
-      filterButtons.forEach((b) => b.classList.remove('active'));
-      btn.classList.add('active');
-
-      projectCards.forEach((card) => {
-        const category = card.dataset.category;
-        const show = filter === 'all' || category === filter;
-        card.classList.toggle('hidden', !show);
-      });
-    });
-  });
-
-  // 6. Mobile menu toggle
+  // 5. Mobile menu toggle
   const mobileToggle = document.getElementById('mobileToggle');
   if (mobileToggle && header) {
     mobileToggle.addEventListener('click', () => {
@@ -144,28 +125,41 @@
     });
   }
 
-  // 7. Contact form submission (mailto fallback + instant feedback)
+  // 6. Copy email button
+  const copyBtn = document.getElementById('copyEmailBtn');
+  if (copyBtn) {
+    copyBtn.addEventListener('click', () => {
+      navigator.clipboard.writeText('sumailasherif@gmail.com').then(() => {
+        copyBtn.innerHTML = '<i class="bi bi-check2"></i> <span>Copied</span>';
+        setTimeout(() => {
+          copyBtn.innerHTML = '<i class="bi bi-clipboard"></i> <span>Copy</span>';
+        }, 2000);
+      });
+    });
+  }
+
+  // 7. Contact form mailto submission with instant feedback
   const contactForm = document.getElementById('contactForm');
   const formStatus = document.getElementById('formStatus');
   if (contactForm && formStatus) {
     contactForm.addEventListener('submit', (e) => {
       e.preventDefault();
-      const firstName = document.getElementById('fname')?.value.trim() || '';
-      const email = document.getElementById('email')?.value.trim() || '';
-      const message = document.getElementById('message')?.value.trim() || '';
+      const fname = document.getElementById('fname')?.value.trim() || '';
+      const lname = document.getElementById('lname')?.value.trim() || '';
+      const msg = document.getElementById('subject')?.value.trim() || '';
 
-      if (!firstName || !message) {
+      if (!fname || !msg) {
         formStatus.style.color = '#fca5a5';
         formStatus.textContent = 'Please enter your name and message before sending.';
         return;
       }
 
-      const subject = encodeURIComponent(`Portfolio Inquiry from ${firstName}`);
-      const body = encodeURIComponent(`Name: ${firstName}\nEmail: ${email}\n\n${message}`);
+      const subject = encodeURIComponent(`Portfolio message from ${fname} ${lname}`.trim());
+      const body = encodeURIComponent(msg);
       window.location.href = `mailto:sumailasherif@gmail.com?subject=${subject}&body=${body}`;
 
       formStatus.style.color = '#86efac';
-      formStatus.textContent = 'Opening your email client to send your message — thank you for reaching out!';
+      formStatus.textContent = 'Opening your email client to send your message — thank you!';
       contactForm.reset();
     });
   }
