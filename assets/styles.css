@@ -1597,6 +1597,13 @@ button {
   background: var(--bg-tint);
   padding: clamp(72px, 8vw, 108px) 0;
   border-top: 1px solid var(--border-light);
+  border-bottom: 1px solid var(--border-light);
+}
+
+/* Beyond Code / When I'm Offline (Closing light section before Contact/Footer) */
+.offline-section {
+  background: var(--bg-white);
+  padding: clamp(72px, 8vw, 108px) 0;
 }
 
 .testimonial-grid {
