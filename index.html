@@ -18,7 +18,7 @@
     <div class="scroll-progress-bar" id="scrollProgressBar"></div>
   </div>
 
-  <!-- Clean Sticky White Navigation Bar -->
+  <!-- Full-Width Sleek Dark Frosted Navigation Bar -->
   <header class="site-header" id="siteHeader">
     <div class="container nav-inner">
       <a href="#home" class="brand-mark" aria-label="Sherif Sumaila Home">
@@ -49,7 +49,7 @@
   </header>
 
   <main>
-    <!-- Hero — Crisp White Editorial + Arms-Crossed Portrait + Circular Social Icons -->
+    <!-- Hero — Crisp White Editorial + Arms-Crossed Portrait + Floating Availability Card -->
     <section id="home" class="hero-section">
       <div class="container">
         <div class="hero-grid">
@@ -60,12 +60,12 @@
             </h1>
 
             <p class="hero-lead">
-              I&rsquo;m Sherif Mohammed Sumaila, a 2nd-year Computer Science student at The African Leadership University (ALCHE). I intern in ERP at RT Knits, run Grabbit Express, co-founded Loudicles, and direct the Hult Prize at ALCHE.
+              Hi, I&rsquo;m Sherif. I&rsquo;m a 2nd-year Computer Science student at ALCHE in Mauritius. Between classes, I intern on ERP systems at RT Knits, run my electric delivery startup Grabbit Express, co-build Loudicles, and lead Hult Prize on campus.
             </p>
 
             <div class="hero-actions">
-              <a href="#projects" class="btn-primary">See what I&rsquo;ve built &rarr;</a>
-              <a href="#contact" class="btn-outline">Get in touch</a>
+              <a href="#projects" class="btn-primary">See my work &rarr;</a>
+              <a href="#contact" class="btn-outline">Say hello</a>
             </div>
 
             <div class="social-icons">
@@ -85,31 +85,50 @@
                 <i class="bi bi-journal-text"></i>
               </a>
             </div>
+
+            <a href="#projects" class="scroll-cue">Scroll down &darr;</a>
           </div>
 
-          <div class="reveal">
+          <div class="hero-portrait-wrap reveal">
             <div class="hero-portrait-card">
               <img src="assets/img/sherif-portrait-main.jpg" alt="Sherif Mohammed Sumaila">
+            </div>
+            <div class="availability-card">
+              <span class="avail-status"><span class="avail-dot" aria-hidden="true"></span> Open to collaborate</span>
+              <p class="avail-copy">Always happy to chat about internships, builds, or ideas.</p>
+              <a href="#contact" class="avail-link">Get in touch &rarr;</a>
             </div>
           </div>
         </div>
 
         <div class="kpi-strip reveal">
           <div class="kpi-card">
-            <span class="kpi-value">1,700</span>
-            <span class="kpi-label">Factory workers covered in RT Knits CMMS</span>
+            <span class="kpi-icon"><i class="bi bi-building-gear"></i></span>
+            <div class="kpi-meta">
+              <span class="kpi-value">1,700</span>
+              <span class="kpi-label">Factory workers covered by our RT Knits triage tool</span>
+            </div>
           </div>
           <div class="kpi-card">
-            <span class="kpi-value">100%</span>
-            <span class="kpi-label">Electric bike fleet at Grabbit Express</span>
+            <span class="kpi-icon"><i class="bi bi-ev-front"></i></span>
+            <div class="kpi-meta">
+              <span class="kpi-value">100%</span>
+              <span class="kpi-label">Electric bikes in the Grabbit Express fleet</span>
+            </div>
           </div>
           <div class="kpi-card">
-            <span class="kpi-value">4</span>
-            <span class="kpi-label">Countries on the SolarSkin GSC team</span>
+            <span class="kpi-icon"><i class="bi bi-globe2"></i></span>
+            <div class="kpi-meta">
+              <span class="kpi-value">4</span>
+              <span class="kpi-label">Countries represented on the SolarSkin team</span>
+            </div>
           </div>
           <div class="kpi-card">
-            <span class="kpi-value">70%</span>
-            <span class="kpi-label">BECE excellence rate teaching math in Ghana</span>
+            <span class="kpi-icon"><i class="bi bi-mortarboard"></i></span>
+            <div class="kpi-meta">
+              <span class="kpi-value">70%</span>
+              <span class="kpi-label">BECE excellence rate from my math classes in Ghana</span>
+            </div>
           </div>
         </div>
       </div>
@@ -119,8 +138,8 @@
     <div class="chapter-divider" aria-hidden="true">
       <div class="container">
         <div class="chapter-top">
-          <span>Selected Projects</span>
-          <span>Live Apps &amp; Engineering</span>
+          <span>My Work</span>
+          <span>Live Apps &amp; Builds</span>
         </div>
         <div class="chapter-main">
           <div class="chapter-title">Selected Work.</div>
@@ -134,15 +153,24 @@
       <div class="container">
         <div class="section-header-row reveal">
           <div>
-            <span class="section-kicker">Selected Projects</span>
+            <span class="section-kicker">My Work</span>
             <h2 class="editorial-heading">Things I&rsquo;ve <span class="serif-accent">shipped.</span></h2>
+            <p class="section-sub" style="margin-top: 8px;">Real apps, dashboards, and tools you can click into and try yourself.</p>
           </div>
-          <p class="section-sub">Live web apps, dashboards, and engineering projects you can open and test.</p>
+          <a href="https://github.com/sumailasherif" target="_blank" rel="noopener noreferrer" class="section-action-link">
+            View all on GitHub &rarr;
+          </a>
+        </div>
+
+        <div class="project-filter-bar reveal" role="tablist" aria-label="Filter projects">
+          <button class="filter-pill active" data-filter="all" type="button">All</button>
+          <button class="filter-pill" data-filter="web" type="button">Live Web Apps</button>
+          <button class="filter-pill" data-filter="systems" type="button">AI &amp; Python</button>
         </div>
 
         <div class="projects-grid">
           <!-- 1. SolarSkin -->
-          <article class="work-card reveal">
+          <article class="work-card reveal" data-category="web">
             <div class="device-stage">
               <div class="browser-mockup">
                 <div class="browser-chrome">
@@ -164,7 +192,7 @@
                   <span>Dashboard</span>
                 </div>
               </div>
-              <p class="work-desc">Built the public sensor dashboard and worked on emission factors and energy statistics for a 4-country team retrofitting apartment block walls with ventilated solar panels.</p>
+              <p class="work-desc">I built the public sensor dashboard and worked through the emission factors and energy numbers for our 4-country team retrofitting apartment walls with ventilated solar panels.</p>
               <div class="work-footer">
                 <div class="stack-inline">TypeScript &middot; React &middot; ESP32 &middot; Energy Data</div>
                 <div class="work-links">
@@ -176,7 +204,7 @@
           </article>
 
           <!-- 2. DeenFlow -->
-          <article class="work-card reveal">
+          <article class="work-card reveal" data-category="web">
             <div class="device-stage">
               <div class="browser-mockup">
                 <div class="browser-chrome">
@@ -198,7 +226,7 @@
                   <span>PWA</span>
                 </div>
               </div>
-              <p class="work-desc">A daily planner built for Muslims to organize studies, work, prayer times, Quran reading goals, and a dedicated Ramadan schedule in one place.</p>
+              <p class="work-desc">A daily planner I made for Muslims to keep classes, work, prayer times, Quran reading goals, and Ramadan schedules in one clean place.</p>
               <div class="work-footer">
                 <div class="stack-inline">TypeScript &middot; Vite &middot; Supabase</div>
                 <div class="work-links">
@@ -210,7 +238,7 @@
           </article>
 
           <!-- 3. The Data Diaries With Dee -->
-          <article class="work-card reveal">
+          <article class="work-card reveal" data-category="web">
             <div class="device-stage">
               <div class="browser-mockup">
                 <div class="browser-chrome">
@@ -232,7 +260,7 @@
                   <span>Courses</span>
                 </div>
               </div>
-              <p class="work-desc">I serve as AI and Entrepreneurship Lead and helped build the website and course platform for this Ghana-based data and AI training community (50+ learners trained).</p>
+              <p class="work-desc">Helped build the website and course hub for this Ghana-based data and AI learning community (50+ learners trained so far), where I also lead AI and entrepreneurship topics.</p>
               <div class="work-footer">
                 <div class="stack-inline">HTML &middot; CSS &middot; JavaScript &middot; Supabase</div>
                 <div class="work-links">
@@ -244,7 +272,7 @@
           </article>
 
           <!-- 4. Lekont -->
-          <article class="work-card reveal">
+          <article class="work-card reveal" data-category="web">
             <div class="device-stage">
               <div class="browser-mockup">
                 <div class="browser-chrome">
@@ -266,7 +294,7 @@
                   <span>Automation</span>
                 </div>
               </div>
-              <p class="work-desc">Built for the NPCC National AI Startups Lab. Reads French and English invoices and payslips, flags low-confidence fields for human review, and answers plain-language questions about the numbers.</p>
+              <p class="work-desc">Built during the NPCC National AI Startups Lab. It reads French and English invoices and payslips, flags anything uncertain for a human check, and lets owners ask plain questions about their numbers.</p>
               <div class="work-footer">
                 <div class="stack-inline">Next.js &middot; FastAPI &middot; Supabase</div>
                 <div class="work-links">
@@ -278,7 +306,7 @@
           </article>
 
           <!-- 5. RT Knits CMMS -->
-          <article class="work-card reveal">
+          <article class="work-card reveal" data-category="systems">
             <div class="device-stage">
               <div class="browser-mockup">
                 <div class="browser-chrome">
@@ -300,7 +328,7 @@
                   <span>Backend</span>
                 </div>
               </div>
-              <p class="work-desc">Built for the CBBR &amp; NATEC Innovation Cup 2026. A multilingual WhatsApp maintenance triage workflow for a 1,700-worker knitting factory that prioritizes faults and generates work orders.</p>
+              <p class="work-desc">Built for the CBBR &amp; NATEC Innovation Cup 2026. Factory workers report machine faults right over WhatsApp in multiple languages, and the system ranks urgency and opens work orders automatically.</p>
               <div class="work-footer">
                 <div class="stack-inline">FastAPI &middot; PostgreSQL &middot; WhatsApp API</div>
                 <div class="work-links">
@@ -311,7 +339,7 @@
           </article>
 
           <!-- 6. Z-Score Analyzer -->
-          <article class="work-card reveal">
+          <article class="work-card reveal" data-category="systems">
             <div class="device-stage">
               <div class="browser-mockup">
                 <div class="browser-chrome">
@@ -333,7 +361,7 @@
                   <span>Statistics</span>
                 </div>
               </div>
-              <p class="work-desc">Python tool that applies Z-score normalization to exam results, groups students by support level, and plots scatter and bar charts.</p>
+              <p class="work-desc">A Python script that runs Z-score stats on exam marks to spot which students need extra support, then outputs scatter and bar charts.</p>
               <div class="work-footer">
                 <div class="stack-inline">Python &middot; Matplotlib &middot; Data Analysis</div>
                 <div class="work-links">
@@ -346,13 +374,13 @@
 
         <!-- More Builds & Community Work -->
         <div class="archive-block reveal">
-          <h3 class="archive-heading">More builds &amp; community work</h3>
+          <h3 class="archive-heading">Smaller builds &amp; community work</h3>
           <div class="mini-grid">
             <div class="mini-card reveal">
               <img src="assets/img/budgettracker.png" alt="Budget Tracker CLI" class="mini-img contain-light">
               <div class="mini-body">
                 <h4>Budget Tracker CLI</h4>
-                <p>Menu-driven Python app for logging income, expenses, and category summaries.</p>
+                <p>Terminal app in Python for logging daily income, expenses, and quick category summaries.</p>
                 <a href="https://github.com/sumailasherif/budget-tracker" target="_blank" rel="noopener noreferrer">GitHub &rarr;</a>
               </div>
             </div>
@@ -360,7 +388,7 @@
               <img src="assets/img/hotel.png" alt="Hotel Booking System" class="mini-img contain-dark">
               <div class="mini-body">
                 <h4>Hotel Booking System</h4>
-                <p>Modular Python reservation and check-in tracker backed by CSV storage.</p>
+                <p>Python room reservation and guest check-in manager using simple CSV storage.</p>
                 <a href="https://github.com/Umar-Kamani/Hotel-Guest-Check-In-Room-Booking-System" target="_blank" rel="noopener noreferrer">GitHub &rarr;</a>
               </div>
             </div>
@@ -368,14 +396,14 @@
               <img src="assets/img/giveback.jpg" alt="Mastercard Giveback Project" class="mini-img">
               <div class="mini-body">
                 <h4>Mastercard Giveback</h4>
-                <p>School supply drives, digital literacy sessions, and local household support.</p>
+                <p>School supply drives, basic digital skills sessions, and direct family support.</p>
               </div>
             </div>
             <div class="mini-card reveal">
               <img src="assets/img/maison.jpg" alt="Maison Dawah Food Distribution" class="mini-img">
               <div class="mini-body">
                 <h4>Maison Dawah &amp; BHOG</h4>
-                <p>Field logistics for meal distribution drives and community outreach programs.</p>
+                <p>Helping pack and distribute meals and supplies during local community drives.</p>
               </div>
             </div>
           </div>
@@ -383,14 +411,14 @@
       </div>
     </section>
 
-    <!-- About — Clean Light Editorial + Smiling Portrait + Honors Ribbon -->
+    <!-- About — Warm Personal Story + Smiling Portrait + Honors Ribbon -->
     <section id="about" class="about-section">
       <div class="container">
         <div class="about-split">
           <div class="about-left reveal">
             <div>
-              <span class="section-kicker">About</span>
-              <h2 class="editorial-heading">A builder focused on <span class="serif-accent">practical problems.</span></h2>
+              <span class="section-kicker">About Me</span>
+              <h2 class="editorial-heading">I like fixing <span class="serif-accent">practical problems.</span></h2>
             </div>
             <figure class="about-portrait-card">
               <img src="assets/img/sherif-portrait-smile.jpg" alt="Sherif Mohammed Sumaila smiling portrait">
@@ -399,10 +427,13 @@
 
           <div class="about-body reveal">
             <p>
-              I grew up in Ghana, spent four years teaching mathematics at my alma mater while working toward university, and earned a full scholarship to study Computer Science at <strong>The African Leadership University (ALCHE)</strong> in Mauritius.
+              I grew up in Ghana. Before university, I spent four years teaching math at my old school while studying on the side, which eventually earned me a full scholarship to study Computer Science at <strong>The African Leadership University (ALCHE)</strong> in Mauritius.
             </p>
             <p>
-              Today I split my time between software engineering, running <strong>Grabbit Express</strong> (100% electric last-mile delivery), co-building <strong>Loudicles</strong>, and organizing student founders through <strong>Hult Prize at ALCHE</strong> and <strong>GDG on Campus</strong>.
+              These days I spend most of my time writing code, running <strong>Grabbit Express</strong> (our 100% electric delivery service), working on <strong>Loudicles</strong> with my co-founder, and helping other student builders through <strong>Hult Prize at ALCHE</strong> and <strong>GDG on Campus</strong>.
+            </p>
+            <p>
+              When I step away from the laptop, I&rsquo;m usually on a football pitch, swimming, reading, or catching a good movie.
             </p>
             <div class="honors-ribbon">
               <span class="honor-chip"><i class="bi bi-award-fill"></i> Scholars Entrepreneur Award (Mar 2026)</span>
@@ -418,7 +449,7 @@
       <div class="container">
         <div class="chapter-top">
           <span>Experience</span>
-          <span>Work, Ventures &amp; Leadership</span>
+          <span>Work, Ventures &amp; Campus</span>
         </div>
         <div class="chapter-main">
           <div class="chapter-title">Experience.</div>
@@ -433,7 +464,7 @@
         <div class="section-header-row reveal">
           <div>
             <span class="section-kicker">Experience</span>
-            <h2 class="editorial-heading">Work, ventures &amp; <span class="serif-accent">leadership.</span></h2>
+            <h2 class="editorial-heading">Where I&rsquo;ve <span class="serif-accent">worked &amp; built.</span></h2>
           </div>
         </div>
 
@@ -449,7 +480,7 @@
                 </div>
                 <span class="exp-badge current">Current</span>
               </div>
-              <p class="exp-desc">Working on ERP workflows and operational software systems on-site at RT Knits.</p>
+              <p class="exp-desc">Working on-site with the ERP team on internal workflows and day-to-day operational software.</p>
             </div>
           </div>
 
@@ -464,7 +495,7 @@
                 </div>
                 <span class="exp-badge current">Current</span>
               </div>
-              <p class="exp-desc">Leading the 2026/27 Hult Prize campus program, a 5-session masterclass series, mentor matching, and Entrepreneurs Connect with Anzisha.</p>
+              <p class="exp-desc">Running the 2026/27 Hult Prize program on campus, including a 5-part masterclass series, mentor matching, and Entrepreneurs Connect with Anzisha.</p>
             </div>
           </div>
 
@@ -479,7 +510,7 @@
                 </div>
                 <span class="exp-badge current">Current</span>
               </div>
-              <p class="exp-desc">Managing sponsor outreach and bringing industry speakers to campus workshops and developer sessions.</p>
+              <p class="exp-desc">Reaching out to partners and inviting engineers and founders to speak at our campus developer sessions.</p>
             </div>
           </div>
 
@@ -494,7 +525,7 @@
                 </div>
                 <span class="exp-badge current">Venture</span>
               </div>
-              <p class="exp-desc">Built a 100% electric last-mile delivery service in Mauritius. Official delivery partner for Jamaa Digital Ventures (jamaastore.com).</p>
+              <p class="exp-desc">Started a 100% electric last-mile delivery service in Mauritius. Official delivery partner for Jamaa Digital Ventures (jamaastore.com).</p>
             </div>
           </div>
 
@@ -509,7 +540,7 @@
                 </div>
                 <span class="exp-badge current">Venture</span>
               </div>
-              <p class="exp-desc">Co-founded a learning platform built around the Feynman technique to give students personalized study feedback.</p>
+              <p class="exp-desc">Co-building a study app based on the Feynman technique that gives students clear, personal feedback on what they actually understand.</p>
             </div>
           </div>
 
@@ -524,7 +555,7 @@
                 </div>
                 <span class="exp-badge current">Current</span>
               </div>
-              <p class="exp-desc">Leading entrepreneurship and applied data topics and contributing to the community site at datadiarieswithdee.vercel.app.</p>
+              <p class="exp-desc">Leading entrepreneurship and applied data sessions and helping maintain the community platform at datadiarieswithdee.vercel.app.</p>
             </div>
           </div>
 
@@ -539,7 +570,7 @@
                 </div>
                 <span class="exp-badge">Campus</span>
               </div>
-              <p class="exp-desc">Supporting scholar onboarding and running communication and e-voting coordination for the 2025/2026 SRC elections.</p>
+              <p class="exp-desc">Helping new students settle into campus life and coordinating publicity and e-voting updates for the 2025/2026 SRC elections.</p>
             </div>
           </div>
 
@@ -554,7 +585,7 @@
                 </div>
                 <span class="exp-badge">Volunteering</span>
               </div>
-              <p class="exp-desc">Researching African AI policy at Divas in AI, mentoring scholarship applicants at Beta Mentor Africa, supporting BHOG outreach, and helping onboard 80 learners at ALX Ghana.</p>
+              <p class="exp-desc">Researching African AI policy with Divas in AI, coaching scholarship applicants at Beta Mentor Africa, helping with BHOG drives, and onboarding 80 learners at ALX Ghana.</p>
             </div>
           </div>
 
@@ -569,7 +600,7 @@
                 </div>
                 <span class="exp-badge">Teaching</span>
               </div>
-              <p class="exp-desc">Taught mathematics and computing to four junior high cohorts, reaching a 70% excellence rate in the national BECE exams.</p>
+              <p class="exp-desc">Taught math and computing to four junior high classes. 70% of my students earned top marks in the national BECE exams.</p>
             </div>
           </div>
         </div>
@@ -582,7 +613,7 @@
         <div class="section-header-row reveal">
           <div>
             <span class="section-kicker">Education</span>
-            <h2 class="editorial-heading">Degrees, fellowships &amp; <span class="serif-accent">certificates.</span></h2>
+            <h2 class="editorial-heading">School, fellowships &amp; <span class="serif-accent">certificates.</span></h2>
           </div>
         </div>
 
@@ -594,7 +625,7 @@
             </div>
             <h3>BSc (Hons) Computer Science</h3>
             <p class="edu-inst">The African Leadership University (ALCHE)</p>
-            <p class="edu-note">Full-scholarship Computer Science student; SRC Election Commission Publicity Co-Chair &amp; Social Transformation Tech Lead.</p>
+            <p class="edu-note">Full-scholarship CS student. Active with the SRC Election Commission and campus tech clubs.</p>
           </div>
 
           <div class="edu-card reveal">
@@ -604,7 +635,7 @@
             </div>
             <h3>Millennium Fellow &rsquo;26</h3>
             <p class="edu-inst">Millennium Campus Network &amp; UN Academic Impact</p>
-            <p class="edu-note">Working on campus and community projects tied to UN SDGs 4, 11, and 17.</p>
+            <p class="edu-note">Running campus and local projects connected to UN SDGs 4, 11, and 17.</p>
           </div>
 
           <div class="edu-card reveal">
@@ -614,7 +645,7 @@
             </div>
             <h3>Incubator Cohort Member</h3>
             <p class="edu-inst">ALU Ventures Lab</p>
-            <p class="edu-note">Worked on unit economics, operations, and investor pitching for Grabbit Express.</p>
+            <p class="edu-note">Worked on unit economics, daily operations, and pitching for Grabbit Express.</p>
           </div>
 
           <div class="edu-card reveal">
@@ -624,7 +655,7 @@
             </div>
             <h3>Digital Entrepreneurship</h3>
             <p class="edu-inst">Alibaba Global Initiatives</p>
-            <p class="edu-note">E-commerce case studies, digital inclusion, and SME logistics growth.</p>
+            <p class="edu-note">Studied real e-commerce cases, digital inclusion, and how SMEs grow logistics networks.</p>
           </div>
 
           <div class="edu-card reveal">
@@ -634,7 +665,7 @@
             </div>
             <h3>Aspire Leaders Fellow</h3>
             <p class="edu-inst">Aspire Institute</p>
-            <p class="edu-note">Leadership program founded by Harvard faculty for first-generation university students.</p>
+            <p class="edu-note">Global leadership program started by Harvard faculty for first-generation college students.</p>
             <div class="cert-links-row">
               <a href="assets/img/aspirecertificate.pdf" target="_blank" rel="noopener noreferrer" class="cert-link">View certificate &rarr;</a>
             </div>
@@ -647,7 +678,7 @@
             </div>
             <h3>ALX Pathway, YALI &amp; HP LIFE</h3>
             <p class="edu-inst">ALX Africa &middot; YALI (Oct 2026) &middot; HP LIFE</p>
-            <p class="edu-note">ALX Pathway &amp; AI Career Essentials, YALI Mentoring Youth Leadership, and HP Social Entrepreneurship &amp; Data Science.</p>
+            <p class="edu-note">Completed ALX Pathway &amp; AI Career Essentials, YALI youth leadership, and HP courses in social ventures and data.</p>
             <div class="cert-links-row">
               <a href="assets/img/aic.jpg" target="_blank" rel="noopener noreferrer" class="cert-link">ALX Cert &rarr;</a>
               <a href="assets/img/HP.jpg" target="_blank" rel="noopener noreferrer" class="cert-link">HP Cert &rarr;</a>
@@ -663,7 +694,7 @@
         <div class="section-header-row reveal">
           <div>
             <span class="section-kicker">Skills &amp; Events</span>
-            <h2 class="editorial-heading">Tools I <span class="serif-accent">work with.</span></h2>
+            <h2 class="editorial-heading">Tools I <span class="serif-accent">actually use.</span></h2>
           </div>
         </div>
 
@@ -721,7 +752,7 @@
         <div class="section-header-row reveal">
           <div>
             <span class="section-kicker">Recommendations</span>
-            <h2 class="editorial-heading">From people I&rsquo;ve <span class="serif-accent">worked with.</span></h2>
+            <h2 class="editorial-heading">Notes from people I&rsquo;ve <span class="serif-accent">worked with.</span></h2>
           </div>
         </div>
 
@@ -751,9 +782,9 @@
         <div class="contact-grid">
           <div class="reveal">
             <span class="section-kicker section-kicker-light">Contact</span>
-            <h2 class="contact-display">Want to work together? <span class="serif-accent-light">Say hello.</span></h2>
+            <h2 class="contact-display">Want to build something? <span class="serif-accent-light">Say hello.</span></h2>
             <p class="contact-copy">
-              Open to software and engineering internships, collaborations, mentorship, and speaking invitations.
+              I&rsquo;m open to software internships, side projects, mentorship, and speaking invites. Send a quick note and I&rsquo;ll reply as soon as I can.
             </p>
 
             <div class="direct-email-box">
@@ -785,7 +816,7 @@
             </div>
             <div class="field">
               <label for="subject">Message</label>
-              <textarea id="subject" name="subject" placeholder="Write your message here..." required></textarea>
+              <textarea id="subject" name="subject" placeholder="What are you working on?" required></textarea>
             </div>
             <button type="submit" class="form-submit">Send via Email &rarr;</button>
             <p class="form-status" id="formStatus" role="status" aria-live="polite"></p>

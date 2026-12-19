@@ -116,7 +116,23 @@
     sections.forEach((section) => navObserver.observe(section));
   }
 
-  // 5. Mobile menu toggle
+  // 5. Project Filter Pills
+  const filterPills = document.querySelectorAll('.filter-pill');
+  const workCards = document.querySelectorAll('.work-card');
+  filterPills.forEach((pill) => {
+    pill.addEventListener('click', () => {
+      const target = pill.dataset.filter;
+      filterPills.forEach((p) => p.classList.remove('active'));
+      pill.classList.add('active');
+
+      workCards.forEach((card) => {
+        const match = target === 'all' || card.dataset.category === target;
+        card.classList.toggle('is-hidden', !match);
+      });
+    });
+  });
+
+  // 6. Mobile menu toggle
   const mobileToggle = document.getElementById('mobileToggle');
   if (mobileToggle && header) {
     mobileToggle.addEventListener('click', () => {
