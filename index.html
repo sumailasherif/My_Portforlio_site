@@ -29,7 +29,7 @@
       </a>
       <a href="#about" class="nav-pill-item">About</a>
       <a href="#experience" class="nav-pill-item">Experience</a>
-      <a href="#education" class="nav-pill-item">Education</a>
+      <a href="blog.html" class="nav-pill-item">Blog</a>
       <a href="#contact" class="nav-pill-item">Contact</a>
     </nav>
   </header>
@@ -67,7 +67,7 @@
               <a href="https://x.com/deee_eeen10" target="_blank" rel="noopener noreferrer" aria-label="X" class="social-circle">
                 <i class="bi bi-twitter-x"></i>
               </a>
-              <a href="https://sumailasherif.github.io/my-Blogs/" target="_blank" rel="noopener noreferrer" aria-label="Blogs" class="social-circle">
+              <a href="blog.html" aria-label="Blog" class="social-circle">
                 <i class="bi bi-journal-text"></i>
               </a>
             </div>
@@ -83,37 +83,6 @@
               <span class="avail-status"><span class="avail-dot" aria-hidden="true"></span> Open to collaborate</span>
               <p class="avail-copy">Always happy to chat about internships, builds, or ideas.</p>
               <a href="#contact" class="avail-link">Get in touch &rarr;</a>
-            </div>
-          </div>
-        </div>
-
-        <div class="kpi-strip reveal">
-          <div class="kpi-card">
-            <span class="kpi-icon"><i class="bi bi-building-gear"></i></span>
-            <div class="kpi-meta">
-              <span class="kpi-value">1,700</span>
-              <span class="kpi-label">Factory workers covered by our RT Knits triage tool</span>
-            </div>
-          </div>
-          <div class="kpi-card">
-            <span class="kpi-icon"><i class="bi bi-ev-front"></i></span>
-            <div class="kpi-meta">
-              <span class="kpi-value">100%</span>
-              <span class="kpi-label">Electric bikes in the Grabbit Express fleet</span>
-            </div>
-          </div>
-          <div class="kpi-card">
-            <span class="kpi-icon"><i class="bi bi-globe2"></i></span>
-            <div class="kpi-meta">
-              <span class="kpi-value">4</span>
-              <span class="kpi-label">Countries represented on the SolarSkin team</span>
-            </div>
-          </div>
-          <div class="kpi-card">
-            <span class="kpi-icon"><i class="bi bi-mortarboard"></i></span>
-            <div class="kpi-meta">
-              <span class="kpi-value">70%</span>
-              <span class="kpi-label">BECE excellence rate from my math classes in Ghana</span>
             </div>
           </div>
         </div>
@@ -134,14 +103,14 @@
       </div>
     </div>
 
-    <!-- Projects with Real Live Website Previews in Browser Mockups -->
+    <!-- Projects — Minimalist 2-Column Bento Showcase (Click any card for full details) -->
     <section id="projects" class="projects-section">
       <div class="container">
         <div class="section-header-row reveal">
           <div>
             <span class="section-kicker">My Work</span>
             <h2 class="editorial-heading">Things I&rsquo;ve <span class="serif-accent">shipped.</span></h2>
-            <p class="section-sub" style="margin-top: 8px;">Real apps, dashboards, and tools you can click into and try yourself.</p>
+            <p class="section-sub" style="margin-top: 8px;">Click any project to explore the full story, architecture, and tech stack.</p>
           </div>
           <a href="https://github.com/sumailasherif" target="_blank" rel="noopener noreferrer" class="section-action-link">
             View all on GitHub &rarr;
@@ -149,276 +118,176 @@
         </div>
 
         <div class="project-filter-bar reveal" role="tablist" aria-label="Filter projects">
-          <button class="filter-pill active" data-filter="all" type="button">All</button>
-          <button class="filter-pill" data-filter="web" type="button">Live Web Apps</button>
-          <button class="filter-pill" data-filter="systems" type="button">AI &amp; Python</button>
+          <button class="filter-pill active" data-filter="all" type="button">All <span class="filter-count">8</span></button>
+          <button class="filter-pill" data-filter="web" type="button">Live Web Apps <span class="filter-count">4</span></button>
+          <button class="filter-pill" data-filter="systems" type="button">AI &amp; Python <span class="filter-count">4</span></button>
         </div>
 
-        <div class="projects-grid">
+        <div class="projects-bento-grid">
           <!-- 1. SolarSkin -->
-          <article class="work-card reveal" data-category="web">
-            <div class="device-stage">
-              <div class="browser-mockup">
-                <div class="browser-chrome">
-                  <span class="b-dot red"></span>
-                  <span class="b-dot yellow"></span>
-                  <span class="b-dot green"></span>
-                  <span class="browser-url">global-sustainability-challengesola.vercel.app</span>
-                </div>
-                <div class="browser-viewport">
-                  <img src="assets/img/preview-solarskin.png" alt="SolarSkin Live Dashboard">
-                </div>
-              </div>
-            </div>
-            <div class="work-card-body">
-              <div class="work-header-row">
-                <h3 class="work-title">SolarSkin (GSC 2026-27)</h3>
-                <div class="work-pills">
-                  <span>Climate</span>
+          <article class="bento-card reveal" data-category="web" data-project-id="solarskin" tabindex="0" role="button" aria-label="Open SolarSkin project details">
+            <div class="bento-card-top">
+              <div class="bento-card-meta">
+                <h3 class="bento-title">SolarSkin</h3>
+                <p class="bento-summary">Public sensor dashboard &amp; energy model for ventilated solar facade retrofits across 4 countries.</p>
+                <div class="bento-tags">
+                  <span>Climate Tech</span>
                   <span>Dashboard</span>
+                  <span>Live App</span>
                 </div>
               </div>
-              <p class="work-desc">I built the public sensor dashboard and worked through the emission factors and energy numbers for our 4-country team retrofitting apartment walls with ventilated solar panels.</p>
-              <div class="work-footer">
-                <div class="stack-inline">TypeScript &middot; React &middot; ESP32 &middot; Energy Data</div>
-                <div class="work-links">
-                  <a href="https://global-sustainability-challengesola.vercel.app/" target="_blank" rel="noopener noreferrer" class="btn-work-primary">Open live <i class="bi bi-arrow-up-right"></i></a>
-                  <a href="https://github.com/sumailasherif/solarskin-dashboard" target="_blank" rel="noopener noreferrer" class="btn-work-ghost" aria-label="SolarSkin GitHub"><i class="bi bi-github"></i></a>
-                </div>
+              <span class="bento-arrow" aria-hidden="true"><i class="bi bi-arrow-right"></i></span>
+            </div>
+            <div class="bento-visual stage-angled-right">
+              <div class="bento-shot">
+                <img src="assets/img/preview-solarskin.png" alt="SolarSkin Live Dashboard" loading="lazy">
               </div>
             </div>
           </article>
 
           <!-- 2. DeenFlow -->
-          <article class="work-card reveal" data-category="web">
-            <div class="device-stage">
-              <div class="browser-mockup">
-                <div class="browser-chrome">
-                  <span class="b-dot red"></span>
-                  <span class="b-dot yellow"></span>
-                  <span class="b-dot green"></span>
-                  <span class="browser-url">deenflow-jet.vercel.app</span>
-                </div>
-                <div class="browser-viewport">
-                  <img src="assets/img/preview-deenflow.png" alt="DeenFlow Live App">
-                </div>
-              </div>
-            </div>
-            <div class="work-card-body">
-              <div class="work-header-row">
-                <h3 class="work-title">DeenFlow</h3>
-                <div class="work-pills">
+          <article class="bento-card reveal" data-category="web" data-project-id="deenflow" tabindex="0" role="button" aria-label="Open DeenFlow project details">
+            <div class="bento-card-top">
+              <div class="bento-card-meta">
+                <h3 class="bento-title">DeenFlow</h3>
+                <p class="bento-summary">Daily productivity PWA unifying classes, work, prayer times, Quran goals, and Ramadan schedules.</p>
+                <div class="bento-tags">
                   <span>Web App</span>
                   <span>PWA</span>
+                  <span>Supabase</span>
                 </div>
               </div>
-              <p class="work-desc">A daily planner I made for Muslims to keep classes, work, prayer times, Quran reading goals, and Ramadan schedules in one clean place.</p>
-              <div class="work-footer">
-                <div class="stack-inline">TypeScript &middot; Vite &middot; Supabase</div>
-                <div class="work-links">
-                  <a href="https://deenflow-jet.vercel.app" target="_blank" rel="noopener noreferrer" class="btn-work-primary">Open live <i class="bi bi-arrow-up-right"></i></a>
-                  <a href="https://github.com/sumailasherif/deenflow" target="_blank" rel="noopener noreferrer" class="btn-work-ghost" aria-label="DeenFlow GitHub"><i class="bi bi-github"></i></a>
-                </div>
+              <span class="bento-arrow" aria-hidden="true"><i class="bi bi-arrow-right"></i></span>
+            </div>
+            <div class="bento-visual stage-tilted-fan">
+              <div class="bento-shot">
+                <img src="assets/img/preview-deenflow.png" alt="DeenFlow Live App" loading="lazy">
               </div>
             </div>
           </article>
 
           <!-- 3. The Data Diaries With Dee -->
-          <article class="work-card reveal" data-category="web">
-            <div class="device-stage">
-              <div class="browser-mockup">
-                <div class="browser-chrome">
-                  <span class="b-dot red"></span>
-                  <span class="b-dot yellow"></span>
-                  <span class="b-dot green"></span>
-                  <span class="browser-url">datadiarieswithdee.vercel.app</span>
-                </div>
-                <div class="browser-viewport">
-                  <img src="assets/img/preview-datadiaries.png" alt="The Data Diaries With Dee Website">
-                </div>
-              </div>
-            </div>
-            <div class="work-card-body">
-              <div class="work-header-row">
-                <h3 class="work-title">The Data Diaries With Dee</h3>
-                <div class="work-pills">
+          <article class="bento-card reveal" data-category="web" data-project-id="datadiaries" tabindex="0" role="button" aria-label="Open The Data Diaries With Dee project details">
+            <div class="bento-card-top">
+              <div class="bento-card-meta">
+                <h3 class="bento-title">The Data Diaries</h3>
+                <p class="bento-summary">Website &amp; course hub for a Ghana-based data and AI learning community with 50+ trained learners.</p>
+                <div class="bento-tags">
                   <span>Community</span>
                   <span>Courses</span>
                 </div>
               </div>
-              <p class="work-desc">Helped build the website and course hub for this Ghana-based data and AI learning community (50+ learners trained so far), where I also lead AI and entrepreneurship topics.</p>
-              <div class="work-footer">
-                <div class="stack-inline">HTML &middot; CSS &middot; JavaScript &middot; Supabase</div>
-                <div class="work-links">
-                  <a href="https://datadiarieswithdee.vercel.app/" target="_blank" rel="noopener noreferrer" class="btn-work-primary">Open live <i class="bi bi-arrow-up-right"></i></a>
-                  <a href="https://github.com/sumailasherif/datadiarieswithdee" target="_blank" rel="noopener noreferrer" class="btn-work-ghost" aria-label="Data Diaries GitHub"><i class="bi bi-github"></i></a>
-                </div>
+              <span class="bento-arrow" aria-hidden="true"><i class="bi bi-arrow-right"></i></span>
+            </div>
+            <div class="bento-visual stage-centered-frame">
+              <div class="bento-shot">
+                <img src="assets/img/preview-datadiaries.png" alt="The Data Diaries With Dee Website" loading="lazy">
               </div>
             </div>
           </article>
 
           <!-- 4. Lekont -->
-          <article class="work-card reveal" data-category="web">
-            <div class="device-stage">
-              <div class="browser-mockup">
-                <div class="browser-chrome">
-                  <span class="b-dot red"></span>
-                  <span class="b-dot yellow"></span>
-                  <span class="b-dot green"></span>
-                  <span class="browser-url">npcclekontai.vercel.app</span>
-                </div>
-                <div class="browser-viewport">
-                  <img src="assets/img/preview-lekont.png" alt="Lekont SME Back-Office App">
-                </div>
-              </div>
-            </div>
-            <div class="work-card-body">
-              <div class="work-header-row">
-                <h3 class="work-title">Lekont (NPCC Startups Lab)</h3>
-                <div class="work-pills">
+          <article class="bento-card reveal" data-category="web" data-project-id="lekont" tabindex="0" role="button" aria-label="Open Lekont project details">
+            <div class="bento-card-top">
+              <div class="bento-card-meta">
+                <h3 class="bento-title">Lekont AI</h3>
+                <p class="bento-summary">Bilingual invoice &amp; payslip intelligence platform for SMEs built during the NPCC AI Startups Lab.</p>
+                <div class="bento-tags">
                   <span>SME Tool</span>
-                  <span>Automation</span>
+                  <span>AI Automation</span>
                 </div>
               </div>
-              <p class="work-desc">Built during the NPCC National AI Startups Lab. It reads French and English invoices and payslips, flags anything uncertain for a human check, and lets owners ask plain questions about their numbers.</p>
-              <div class="work-footer">
-                <div class="stack-inline">Next.js &middot; FastAPI &middot; Supabase</div>
-                <div class="work-links">
-                  <a href="https://npcclekontai.vercel.app/" target="_blank" rel="noopener noreferrer" class="btn-work-primary">Open live <i class="bi bi-arrow-up-right"></i></a>
-                  <a href="https://github.com/sumailasherif/npcc_lekont_ai" target="_blank" rel="noopener noreferrer" class="btn-work-ghost" aria-label="Lekont GitHub"><i class="bi bi-github"></i></a>
-                </div>
+              <span class="bento-arrow" aria-hidden="true"><i class="bi bi-arrow-right"></i></span>
+            </div>
+            <div class="bento-visual stage-isometric-swatches">
+              <div class="bento-swatches" aria-hidden="true">
+                <span style="background:#1414fa"></span>
+                <span style="background:#111827"></span>
+                <span style="background:#6366f1"></span>
+                <span style="background:#e0e7ff"></span>
+              </div>
+              <div class="bento-shot">
+                <img src="assets/img/preview-lekont.png" alt="Lekont SME Back-Office App" loading="lazy">
               </div>
             </div>
           </article>
 
           <!-- 5. RT Knits CMMS -->
-          <article class="work-card reveal" data-category="systems">
-            <div class="device-stage">
-              <div class="browser-mockup">
-                <div class="browser-chrome">
-                  <span class="b-dot red"></span>
-                  <span class="b-dot yellow"></span>
-                  <span class="b-dot green"></span>
-                  <span class="browser-url">github.com/sumailasherif/Rt_Knits_AI_Challenge</span>
-                </div>
-                <div class="browser-viewport">
-                  <img src="assets/img/rtknits.png" alt="RT Knits Maintenance Triage">
-                </div>
-              </div>
-            </div>
-            <div class="work-card-body">
-              <div class="work-header-row">
-                <h3 class="work-title">RT Knits Maintenance CMMS</h3>
-                <div class="work-pills">
+          <article class="bento-card reveal" data-category="systems" data-project-id="rtknits" tabindex="0" role="button" aria-label="Open RT Knits Maintenance CMMS project details">
+            <div class="bento-card-top">
+              <div class="bento-card-meta">
+                <h3 class="bento-title">RT Knits CMMS</h3>
+                <p class="bento-summary">Multilingual WhatsApp fault-reporting &amp; urgency triage backend covering 1,700 factory workers.</p>
+                <div class="bento-tags">
                   <span>CBBR &amp; NATEC</span>
-                  <span>Backend</span>
+                  <span>FastAPI</span>
                 </div>
               </div>
-              <p class="work-desc">Built for the CBBR &amp; NATEC Innovation Cup 2026. Factory workers report machine faults right over WhatsApp in multiple languages, and the system ranks urgency and opens work orders automatically.</p>
-              <div class="work-footer">
-                <div class="stack-inline">FastAPI &middot; PostgreSQL &middot; WhatsApp API</div>
-                <div class="work-links">
-                  <a href="https://github.com/sumailasherif/Rt_Knits_AI_Challenge" target="_blank" rel="noopener noreferrer" class="btn-work-primary">View code <i class="bi bi-github"></i></a>
-                </div>
+              <span class="bento-arrow" aria-hidden="true"><i class="bi bi-arrow-right"></i></span>
+            </div>
+            <div class="bento-visual stage-angled-left">
+              <div class="bento-shot">
+                <img src="assets/img/rtknits.png" alt="RT Knits Maintenance Triage" loading="lazy">
               </div>
             </div>
           </article>
 
           <!-- 6. Z-Score Analyzer -->
-          <article class="work-card reveal" data-category="systems">
-            <div class="device-stage">
-              <div class="browser-mockup">
-                <div class="browser-chrome">
-                  <span class="b-dot red"></span>
-                  <span class="b-dot yellow"></span>
-                  <span class="b-dot green"></span>
-                  <span class="browser-url">github.com/sumailasherif/MFC_Python_Program_Project</span>
-                </div>
-                <div class="browser-viewport viewport-contain">
-                  <img src="assets/img/zscore.png" alt="Z-Score Student Performance Analyzer">
-                </div>
-              </div>
-            </div>
-            <div class="work-card-body">
-              <div class="work-header-row">
-                <h3 class="work-title">Z-Score Student Analyzer</h3>
-                <div class="work-pills">
+          <article class="bento-card reveal" data-category="systems" data-project-id="zscore" tabindex="0" role="button" aria-label="Open Z-Score Student Analyzer project details">
+            <div class="bento-card-top">
+              <div class="bento-card-meta">
+                <h3 class="bento-title">Z-Score Analyzer</h3>
+                <p class="bento-summary">Statistical exam diagnostics in Python identifying students who need support with visual charts.</p>
+                <div class="bento-tags">
                   <span>Python</span>
-                  <span>Statistics</span>
+                  <span>Data Analysis</span>
                 </div>
               </div>
-              <p class="work-desc">A Python script that runs Z-score stats on exam marks to spot which students need extra support, then outputs scatter and bar charts.</p>
-              <div class="work-footer">
-                <div class="stack-inline">Python &middot; Matplotlib &middot; Data Analysis</div>
-                <div class="work-links">
-                  <a href="https://github.com/sumailasherif/MFC_Python_Program_Project" target="_blank" rel="noopener noreferrer" class="btn-work-primary">View code <i class="bi bi-github"></i></a>
-                </div>
+              <span class="bento-arrow" aria-hidden="true"><i class="bi bi-arrow-right"></i></span>
+            </div>
+            <div class="bento-visual stage-centered-frame stage-contain">
+              <div class="bento-shot">
+                <img src="assets/img/zscore.png" alt="Z-Score Student Performance Analyzer" loading="lazy">
               </div>
             </div>
           </article>
 
           <!-- 7. Budget Tracker CLI -->
-          <article class="work-card reveal" data-category="systems">
-            <div class="device-stage">
-              <div class="browser-mockup">
-                <div class="browser-chrome">
-                  <span class="b-dot red"></span>
-                  <span class="b-dot yellow"></span>
-                  <span class="b-dot green"></span>
-                  <span class="browser-url">github.com/sumailasherif/budget-tracker</span>
-                </div>
-                <div class="browser-viewport viewport-contain">
-                  <img src="assets/img/budgettracker.png" alt="Budget Tracker CLI">
-                </div>
-              </div>
-            </div>
-            <div class="work-card-body">
-              <div class="work-header-row">
-                <h3 class="work-title">Budget Tracker CLI</h3>
-                <div class="work-pills">
+          <article class="bento-card reveal" data-category="systems" data-project-id="budgettracker" tabindex="0" role="button" aria-label="Open Budget Tracker CLI project details">
+            <div class="bento-card-top">
+              <div class="bento-card-meta">
+                <h3 class="bento-title">Budget Tracker CLI</h3>
+                <p class="bento-summary">Object-oriented Python terminal app for logging income, filtering expenses, and category rollups.</p>
+                <div class="bento-tags">
                   <span>Python</span>
                   <span>CLI</span>
                 </div>
               </div>
-              <p class="work-desc">Terminal app in Python for logging daily income and expenses, filtering past transactions, and printing quick category summaries.</p>
-              <div class="work-footer">
-                <div class="stack-inline">Python &middot; OOP &middot; CLI</div>
-                <div class="work-links">
-                  <a href="https://github.com/sumailasherif/budget-tracker" target="_blank" rel="noopener noreferrer" class="btn-work-primary">View code <i class="bi bi-github"></i></a>
-                </div>
+              <span class="bento-arrow" aria-hidden="true"><i class="bi bi-arrow-right"></i></span>
+            </div>
+            <div class="bento-visual stage-angled-right stage-contain">
+              <div class="bento-shot">
+                <img src="assets/img/budgettracker.png" alt="Budget Tracker CLI" loading="lazy">
               </div>
             </div>
           </article>
 
           <!-- 8. Hotel Booking System -->
-          <article class="work-card reveal" data-category="systems">
-            <div class="device-stage">
-              <div class="browser-mockup">
-                <div class="browser-chrome">
-                  <span class="b-dot red"></span>
-                  <span class="b-dot yellow"></span>
-                  <span class="b-dot green"></span>
-                  <span class="browser-url">github.com/Umar-Kamani/Hotel-Guest-Check-In-Room-Booking-System</span>
-                </div>
-                <div class="browser-viewport viewport-contain-dark">
-                  <img src="assets/img/hotel.png" alt="Hotel Booking System">
-                </div>
-              </div>
-            </div>
-            <div class="work-card-body">
-              <div class="work-header-row">
-                <h3 class="work-title">Hotel Booking System</h3>
-                <div class="work-pills">
+          <article class="bento-card reveal" data-category="systems" data-project-id="hotel" tabindex="0" role="button" aria-label="Open Hotel Booking System project details">
+            <div class="bento-card-top">
+              <div class="bento-card-meta">
+                <h3 class="bento-title">Hotel Booking System</h3>
+                <p class="bento-summary">Modular room reservation &amp; guest check-in engine with availability tracking and CSV persistence.</p>
+                <div class="bento-tags">
                   <span>Python</span>
                   <span>Systems</span>
                 </div>
               </div>
-              <p class="work-desc">Modular Python room reservation and guest check-in manager that tracks room availability and bookings using simple CSV storage.</p>
-              <div class="work-footer">
-                <div class="stack-inline">Python &middot; Modular Design &middot; CSV</div>
-                <div class="work-links">
-                  <a href="https://github.com/Umar-Kamani/Hotel-Guest-Check-In-Room-Booking-System" target="_blank" rel="noopener noreferrer" class="btn-work-primary">View code <i class="bi bi-github"></i></a>
-                </div>
+              <span class="bento-arrow" aria-hidden="true"><i class="bi bi-arrow-right"></i></span>
+            </div>
+            <div class="bento-visual stage-tilted-fan stage-contain-dark">
+              <div class="bento-shot">
+                <img src="assets/img/hotel.png" alt="Hotel Booking System" loading="lazy">
               </div>
             </div>
           </article>
@@ -1071,7 +940,7 @@
               <a href="mailto:sumailasherif@gmail.com" aria-label="Email" class="social-circle social-circle-dark"><i class="bi bi-envelope"></i></a>
               <a href="https://x.com/deee_eeen10" target="_blank" rel="noopener noreferrer" aria-label="X" class="social-circle social-circle-dark"><i class="bi bi-twitter-x"></i></a>
               <a href="https://www.instagram.com/deee.en11?igsh=cXoyM2IwZHN1cmFr" target="_blank" rel="noopener noreferrer" aria-label="Instagram" class="social-circle social-circle-dark"><i class="bi bi-instagram"></i></a>
-              <a href="https://sumailasherif.github.io/my-Blogs/" target="_blank" rel="noopener noreferrer" aria-label="Blogs" class="social-circle social-circle-dark"><i class="bi bi-journal-text"></i></a>
+              <a href="blog.html" aria-label="Blog" class="social-circle social-circle-dark"><i class="bi bi-journal-text"></i></a>
             </div>
           </div>
 
@@ -1098,7 +967,7 @@
         <footer class="footer-bottom">
           <span>&copy; 2026 Sherif Mohammed Sumaila &bull; Pamplemousses, Mauritius</span>
           <div class="footer-links">
-            <a href="https://sumailasherif.github.io/my-Blogs/" target="_blank" rel="noopener noreferrer">Blogs &rarr;</a>
+            <a href="blog.html">Blog &rarr;</a>
             <a href="#home">Back to top &uarr;</a>
           </div>
         </footer>
@@ -1108,6 +977,78 @@
 
   <!-- Floating Smooth Back-to-Top Pill -->
   <a href="#home" class="floating-top-btn" id="floatingTopBtn" aria-label="Back to top">&uarr;</a>
+
+  <!-- Project Detail Modal (Case Study Sheet) -->
+  <div class="project-modal" id="projectModal" role="dialog" aria-modal="true" aria-labelledby="modalProjectTitle" aria-hidden="true">
+    <div class="project-modal-backdrop" id="modalBackdrop"></div>
+    <div class="project-modal-panel" id="modalPanel" data-lenis-prevent>
+      <div class="modal-topbar">
+        <div class="modal-topbar-meta">
+          <span class="modal-index" id="modalProjectIndex">01 / 08</span>
+          <span class="modal-dot" aria-hidden="true">&middot;</span>
+          <span class="modal-context" id="modalProjectContext"></span>
+        </div>
+        <button type="button" class="modal-close-btn" id="modalCloseBtn" aria-label="Close project details">
+          <i class="bi bi-x-lg"></i>
+        </button>
+      </div>
+
+      <div class="modal-scroll-body" id="modalScrollBody" data-lenis-prevent>
+        <div class="modal-hero-stage" id="modalHeroStage">
+          <div class="modal-hero-frame">
+            <img src="" alt="" id="modalProjectImage">
+          </div>
+          <span class="modal-domain-chip" id="modalDomainChip" hidden>
+            <span class="modal-live-dot" aria-hidden="true"></span>
+            <span id="modalDomainText"></span>
+          </span>
+        </div>
+
+        <div class="modal-content">
+          <div class="modal-header-block">
+            <div class="modal-tags" id="modalProjectTags"></div>
+            <h2 class="modal-title" id="modalProjectTitle"></h2>
+            <p class="modal-lead" id="modalProjectLead"></p>
+            <div class="modal-actions" id="modalProjectActions"></div>
+          </div>
+
+          <div class="modal-meta-strip" id="modalMetaStrip"></div>
+
+          <div class="modal-section">
+            <h3 class="modal-section-label">About the Project</h3>
+            <div class="modal-description" id="modalProjectDescription"></div>
+          </div>
+
+          <div class="modal-section">
+            <h3 class="modal-section-label">Key Highlights</h3>
+            <ul class="modal-highlights" id="modalProjectHighlights"></ul>
+          </div>
+
+          <div class="modal-section">
+            <h3 class="modal-section-label">Tech Stack Used</h3>
+            <div class="modal-stack-grid" id="modalProjectStack"></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="modal-footer-nav">
+        <button type="button" class="modal-nav-btn" id="modalPrevBtn">
+          <i class="bi bi-arrow-left"></i>
+          <span>
+            <small>Previous</small>
+            <strong id="modalPrevTitle"></strong>
+          </span>
+        </button>
+        <button type="button" class="modal-nav-btn modal-nav-next" id="modalNextBtn">
+          <span>
+            <small>Next</small>
+            <strong id="modalNextTitle"></strong>
+          </span>
+          <i class="bi bi-arrow-right"></i>
+        </button>
+      </div>
+    </div>
+  </div>
 
   <script src="https://unpkg.com/lenis@1.1.20/dist/lenis.min.js" defer></script>
   <script src="assets/main.js" defer></script>

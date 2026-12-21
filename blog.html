@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Blog | Sherif Mohammed Sumaila</title>
+  <meta name="description" content="Notes and essays by Sherif Mohammed Sumaila on tech, Islam, science, motivation, and business.">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230a0a0a'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' fill='%23ffffff' font-family='sans-serif' font-weight='800' font-size='26'%3ESS%3C/text%3E%3C/svg%3E">
+
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/styles.css">
+  <link rel="stylesheet" href="assets/blog.css">
+</head>
+<body>
+  <!-- Top Cobalt Scroll Progress -->
+  <div class="scroll-progress" aria-hidden="true">
+    <div class="scroll-progress-bar" id="scrollProgressBar"></div>
+  </div>
+
+  <!-- Same Floating White Pill Navigation Bar Connected to Portfolio -->
+  <header class="site-header" id="siteHeader">
+    <nav class="floating-nav" id="floatingNav" aria-label="Main navigation">
+      <span class="nav-slider" id="navSlider" aria-hidden="true"></span>
+      <a href="index.html#home" class="nav-pill-item">Home</a>
+      <a href="index.html#projects" class="nav-pill-item">
+        <span>Projects</span>
+        <span class="nav-badge" aria-label="8 projects">8</span>
+      </a>
+      <a href="index.html#about" class="nav-pill-item">About</a>
+      <a href="index.html#experience" class="nav-pill-item">Experience</a>
+      <a href="blog.html" class="nav-pill-item active">Blog</a>
+      <a href="index.html#contact" class="nav-pill-item">Contact</a>
+    </nav>
+  </header>
+
+  <main class="blog-main" id="blogTop">
+    <!-- Featured Post Hero Card -->
+    <section class="blog-hero-section">
+      <div class="container">
+        <div id="featuredPost"></div>
+      </div>
+    </section>
+
+    <!-- Recent Blog Posts Grid -->
+    <section class="blog-grid-section" id="recentPosts">
+      <div class="container">
+        <div class="blog-toolbar">
+          <div class="blog-toolbar-top">
+            <h2 class="blog-section-title">Recent blog posts</h2>
+            <div class="blog-search-wrap">
+              <i class="bi bi-search" aria-hidden="true"></i>
+              <input
+                type="search"
+                id="blogSearch"
+                class="blog-search-input"
+                placeholder="Search posts..."
+                aria-label="Search blog posts"
+              >
+            </div>
+          </div>
+
+          <div class="topic-filter-row" role="tablist" aria-label="Filter posts by topic">
+            <button type="button" class="topic-pill active" data-topic="All">All</button>
+            <button type="button" class="topic-pill" data-topic="Tech">Tech</button>
+            <button type="button" class="topic-pill" data-topic="Islam">Islam</button>
+            <button type="button" class="topic-pill" data-topic="Science">Science</button>
+            <button type="button" class="topic-pill" data-topic="Motivation">Motivation</button>
+            <button type="button" class="topic-pill" data-topic="Business">Business</button>
+          </div>
+        </div>
+
+        <div class="posts-grid" id="postsGrid"></div>
+
+        <div class="load-more-wrap">
+          <button type="button" class="btn-load-more" id="loadMoreBtn">Load more posts</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Bookended Rounded Dark Footer -->
+    <section class="blog-footer-wrap">
+      <div class="container">
+        <div class="blog-footer-card">
+          <div class="footer-cta-block">
+            <h2>Notes on building, faith &amp; ideas.</h2>
+            <p>Drop your email if you want occasional posts on tech, Islam, science, motivation, and running student ventures.</p>
+            <form class="newsletter-inline" id="blogNewsletterForm" novalidate>
+              <input type="email" id="blogNewsletterEmail" placeholder="you@example.com" aria-label="Email address" required>
+              <button type="submit" class="btn-subscribe">Subscribe</button>
+              <a href="index.html" class="btn-portfolio-ghost">Portfolio &rarr;</a>
+            </form>
+            <p class="newsletter-msg" id="blogNewsletterMsg" role="status" aria-live="polite"></p>
+          </div>
+
+          <div class="footer-sitemap">
+            <div class="sitemap-col">
+              <h4>Topics</h4>
+              <ul>
+                <li><button type="button" data-jump-topic="Tech">Tech</button></li>
+                <li><button type="button" data-jump-topic="Islam">Islam</button></li>
+                <li><button type="button" data-jump-topic="Science">Science</button></li>
+                <li><button type="button" data-jump-topic="Motivation">Motivation</button></li>
+                <li><button type="button" data-jump-topic="Business">Business</button></li>
+              </ul>
+            </div>
+
+            <div class="sitemap-col">
+              <h4>Portfolio</h4>
+              <ul>
+                <li><a href="index.html#home">Home</a></li>
+                <li><a href="index.html#projects">Projects</a></li>
+                <li><a href="index.html#about">About</a></li>
+                <li><a href="index.html#experience">Experience</a></li>
+                <li><a href="index.html#contact">Contact</a></li>
+              </ul>
+            </div>
+
+            <div class="sitemap-col">
+              <h4>Social</h4>
+              <ul>
+                <li><a href="https://github.com/sumailasherif" target="_blank" rel="noopener noreferrer">GitHub</a></li>
+                <li><a href="https://www.linkedin.com/in/sherif-sumaila-409594319/" target="_blank" rel="noopener noreferrer">LinkedIn</a></li>
+                <li><a href="https://x.com/deee_eeen10" target="_blank" rel="noopener noreferrer">X (Twitter)</a></li>
+                <li><a href="https://www.instagram.com/deee.en11?igsh=cXoyM2IwZHN1cmFr" target="_blank" rel="noopener noreferrer">Instagram</a></li>
+                <li><a href="mailto:sumailasherif@gmail.com">Email</a></li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="footer-legal-bar">
+            <span class="footer-brand">Sherif Mohammed Sumaila</span>
+            <span>&copy; 2026 &bull; Pamplemousses, Mauritius</span>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Distraction-Free Editorial Article Reader -->
+  <div class="reader-overlay" id="readerOverlay" role="dialog" aria-modal="true" aria-labelledby="readerTitle">
+    <div class="reader-sheet">
+      <div class="reader-top-bar">
+        <button type="button" class="reader-close-btn" id="readerCloseBtn">
+          <i class="bi bi-arrow-left"></i> Back to posts
+        </button>
+        <a href="index.html#contact" class="reader-close-btn">Reply via email &rarr;</a>
+      </div>
+
+      <article class="reader-article">
+        <div class="reader-meta-row">
+          <span class="reader-cat-badge" id="readerCategory">Tech</span>
+          <span id="readerDate">18 Dec 2026</span>
+          <span>&bull;</span>
+          <span id="readerReadTime">5 min read</span>
+        </div>
+        <h2 class="reader-title" id="readerTitle"></h2>
+        <img class="reader-cover" id="readerCover" src="" alt="">
+        <div class="reader-content" id="readerContent"></div>
+
+        <div class="reader-author-box">
+          <div class="reader-author-info">
+            <img src="assets/img/sherif-portrait-smile.jpg" alt="Sherif Sumaila">
+            <div>
+              <strong>Sherif Mohammed Sumaila</strong>
+              <span>CS Student at ALCHE &bull; Founder, Grabbit Express</span>
+            </div>
+          </div>
+          <a href="index.html" class="btn-outline" style="padding: 10px 18px; font-size: 0.85rem;">View Portfolio &rarr;</a>
+        </div>
+      </article>
+    </div>
+  </div>
+
+  <!-- Floating Smooth Back-to-Top Pill -->
+  <a href="#blogTop" class="floating-top-btn" id="floatingTopBtn" aria-label="Back to top">&uarr;</a>
+
+  <script src="https://unpkg.com/lenis@1.1.20/dist/lenis.min.js" defer></script>
+  <script src="assets/main.js" defer></script>
+  <script src="assets/blog.js" defer></script>
+</body>
+</html>
