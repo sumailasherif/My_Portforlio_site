@@ -25,6 +25,7 @@
       if (!targetId || targetId === '#') return;
       const targetEl = document.querySelector(targetId);
       if (!targetEl) return;
+      if (anchor.classList.contains('skip-link')) return;
 
       e.preventDefault();
       const header = document.getElementById('siteHeader');
@@ -164,8 +165,17 @@
   filterPills.forEach((pill) => {
     pill.addEventListener('click', () => {
       const target = pill.dataset.filter;
-      filterPills.forEach((p) => p.classList.remove('active'));
+      filterPills.forEach((p) => {
+        p.classList.remove('active');
+        p.setAttribute('aria-pressed', String(p === pill));
+      });
       pill.classList.add('active');
+
+      // Make sure any lazy previews are fetched now that the user is filtering
+      bentoCards.forEach((card) => {
+        const img = card.querySelector('img');
+        if (img && img.loading === 'lazy') img.loading = 'eager';
+      });
 
       let visibleIdx = 0;
       bentoCards.forEach((card) => {
@@ -193,7 +203,7 @@
       title: 'SolarSkin (GSC 2026–27)',
       context: 'Global Sustainability Challenge · 4-Country Team',
       lead: 'Public telemetry dashboard and energy-modeling platform for ventilated solar facade retrofits on multi-story apartment walls.',
-      image: 'assets/img/preview-solarskin.png',
+      image: 'assets/img/preview-solarskin.webp',
       imageAlt: 'SolarSkin Live Sensor Dashboard',
       imageMode: 'cover',
       domain: 'global-sustainability-challengesola.vercel.app',
@@ -227,7 +237,7 @@
       title: 'DeenFlow',
       context: 'Personal Product · Progressive Web App',
       lead: 'A calm daily planner built for Muslims to keep classes, work tasks, prayer times, Quran reading goals, and Ramadan schedules in one unified workspace.',
-      image: 'assets/img/preview-deenflow.png',
+      image: 'assets/img/preview-deenflow.webp',
       imageAlt: 'DeenFlow Daily Planner PWA',
       imageMode: 'cover',
       domain: 'deenflow-jet.vercel.app',
@@ -249,7 +259,7 @@
         'Backed by Supabase for persistent user data, syncing across devices cleanly.',
       ],
       stack: [
-        { name: 'TypeScript', icon: 'bi-filetype-ts' },
+        { name: 'TypeScript', icon: 'bi-filetype-tsx' },
         { name: 'Vite', icon: 'bi-lightning' },
         { name: 'Supabase', icon: 'bi-database' },
         { name: 'PWA', icon: 'bi-phone' },
@@ -261,7 +271,7 @@
       title: 'The Data Diaries With Dee',
       context: 'EdTech Community · 50+ Learners Trained',
       lead: 'Official website and structured course hub for a Ghana-based data and AI learning community where I also lead AI and entrepreneurship sessions.',
-      image: 'assets/img/preview-datadiaries.png',
+      image: 'assets/img/preview-datadiaries.webp',
       imageAlt: 'The Data Diaries With Dee Platform',
       imageMode: 'cover',
       domain: 'datadiarieswithdee.vercel.app',
@@ -295,7 +305,7 @@
       title: 'Lekont AI (NPCC Startups Lab)',
       context: 'NPCC National AI Startups Lab · SME FinTech',
       lead: 'Bilingual back-office assistant that parses French and English invoices and payslips, flags low-confidence fields for human review, and answers plain-language financial questions.',
-      image: 'assets/img/preview-lekont.png',
+      image: 'assets/img/preview-lekont.webp',
       imageAlt: 'Lekont SME Back-Office App',
       imageMode: 'cover',
       domain: 'npcclekontai.vercel.app',
@@ -329,7 +339,7 @@
       title: 'RT Knits Maintenance CMMS',
       context: 'CBBR & NATEC Innovation Cup 2026 · Industrial AI',
       lead: 'Multilingual WhatsApp fault-reporting and automated urgency triage system built for a 1,700-worker textile manufacturing floor.',
-      image: 'assets/img/rtknits.png',
+      image: 'assets/img/rtknits.webp',
       imageAlt: 'RT Knits Maintenance Triage System',
       imageMode: 'cover',
       domain: '',
@@ -363,7 +373,7 @@
       title: 'Z-Score Student Analyzer',
       context: 'Applied Statistics · Education Tooling',
       lead: 'Python analytics tool that computes Z-score distributions on student exam marks to identify learners needing targeted academic support.',
-      image: 'assets/img/zscore.png',
+      image: 'assets/img/zscore.webp',
       imageAlt: 'Z-Score Student Performance Analyzer Charts',
       imageMode: 'contain',
       domain: '',
@@ -396,7 +406,7 @@
       title: 'Budget Tracker CLI',
       context: 'Personal Finance · Object-Oriented Python',
       lead: 'Clean terminal application in Python for recording daily income and expenses, filtering transaction history, and printing instant category summaries.',
-      image: 'assets/img/budgettracker.png',
+      image: 'assets/img/budgettracker.webp',
       imageAlt: 'Budget Tracker CLI Screenshot',
       imageMode: 'contain',
       domain: '',
@@ -429,7 +439,7 @@
       title: 'Hotel Booking System',
       context: 'Systems Engineering · Collaborative Build',
       lead: 'Modular Python room reservation and guest check-in manager that tracks real-time room availability and persists bookings via CSV storage.',
-      image: 'assets/img/hotel.png',
+      image: 'assets/img/hotel.webp',
       imageAlt: 'Hotel Booking System Interface',
       imageMode: 'contain-dark',
       domain: '',
@@ -484,6 +494,19 @@
 
   let activeProjectIndex = -1;
   let lastFocusedElement = null;
+
+  // While a dialog is open, make the rest of the page inert (blocks focus + AT access)
+  const pageRegions = [
+    document.querySelector('main'),
+    document.getElementById('siteHeader'),
+    document.getElementById('floatingTopBtn'),
+  ].filter(Boolean);
+
+  function setPageInert(isInert) {
+    pageRegions.forEach((el) => {
+      el.inert = isInert;
+    });
+  }
 
   function renderProjectModal(index, animateSwitch = false) {
     const total = PROJECTS_DATA.length;
@@ -565,7 +588,7 @@
       if (modalNextTitle) modalNextTitle.textContent = nextProject.title;
 
       if (modalScrollBody) {
-        modalScrollBody.scrollTop = 0;
+        modalScrollBody.scrollTo({ top: 0, behavior: 'instant' });
         modalScrollBody.classList.remove('is-switching');
       }
     };
@@ -589,6 +612,7 @@
     modal.classList.add('is-open');
     modal.setAttribute('aria-hidden', 'false');
     document.body.classList.add('modal-open');
+    setPageInert(true);
     if (lenis) lenis.stop();
 
     requestAnimationFrame(() => {
@@ -601,6 +625,7 @@
     modal.classList.remove('is-open');
     modal.setAttribute('aria-hidden', 'true');
     document.body.classList.remove('modal-open');
+    setPageInert(false);
     if (lenis) lenis.start();
 
     if (lastFocusedElement && typeof lastFocusedElement.focus === 'function') {
@@ -608,14 +633,17 @@
     }
   }
 
+  // Keyboard + screen-reader users activate the real button inside the heading;
+  // mouse/touch users can click anywhere on the card.
+  document.querySelectorAll('.bento-open').forEach((btn) => {
+    const card = btn.closest('.bento-card');
+    if (!card) return;
+    btn.addEventListener('click', () => openProjectModal(card.dataset.projectId));
+  });
   bentoCards.forEach((card) => {
-    const projectId = card.dataset.projectId;
-    card.addEventListener('click', () => openProjectModal(projectId));
-    card.addEventListener('keydown', (e) => {
-      if (e.key === 'Enter' || e.key === ' ') {
-        e.preventDefault();
-        openProjectModal(projectId);
-      }
+    card.addEventListener('click', (e) => {
+      if (e.target.closest('.bento-open')) return;
+      openProjectModal(card.dataset.projectId);
     });
   });
 
@@ -631,51 +659,84 @@
     if (e.key === 'ArrowRight') renderProjectModal(activeProjectIndex + 1, true);
   });
 
-  // 6. Mobile menu toggle
-  const mobileToggle = document.getElementById('mobileToggle');
-  if (mobileToggle && header) {
-    mobileToggle.addEventListener('click', () => {
-      const isOpen = header.classList.toggle('menu-open');
-      mobileToggle.setAttribute('aria-expanded', String(isOpen));
-    });
-  }
-
-  // 6. Copy email button
-  const copyBtn = document.getElementById('copyEmailBtn');
-  if (copyBtn) {
-    copyBtn.addEventListener('click', () => {
-      navigator.clipboard.writeText('sumailasherif@gmail.com').then(() => {
-        copyBtn.innerHTML = '<i class="bi bi-check2"></i> <span>Copied</span>';
-        setTimeout(() => {
-          copyBtn.innerHTML = '<i class="bi bi-clipboard"></i> <span>Copy</span>';
-        }, 2000);
-      });
-    });
-  }
-
-  // 7. Contact form mailto submission with instant feedback
+  // 6. Contact form — sends via FormSubmit (AJAX) with a mailto fallback
   const contactForm = document.getElementById('contactForm');
   const formStatus = document.getElementById('formStatus');
   if (contactForm && formStatus) {
-    contactForm.addEventListener('submit', (e) => {
+    const OWNER_EMAIL = 'sumailasherif@gmail.com';
+    const FORM_ENDPOINT = `https://formsubmit.co/ajax/${OWNER_EMAIL}`;
+    const submitBtn = contactForm.querySelector('.form-submit');
+    const defaultBtnLabel = submitBtn ? submitBtn.innerHTML : '';
+
+    const setStatus = (message, state = 'success') => {
+      formStatus.classList.remove('is-error', 'is-pending');
+      if (state === 'error') formStatus.classList.add('is-error');
+      if (state === 'pending') formStatus.classList.add('is-pending');
+      formStatus.textContent = message;
+    };
+
+    contactForm.addEventListener('submit', async (e) => {
       e.preventDefault();
       const fname = document.getElementById('fname')?.value.trim() || '';
       const lname = document.getElementById('lname')?.value.trim() || '';
-      const msg = document.getElementById('subject')?.value.trim() || '';
+      const email = document.getElementById('email')?.value.trim() || '';
+      const message = document.getElementById('message')?.value.trim() || '';
+      const fullName = `${fname} ${lname}`.trim();
 
-      if (!fname || !msg) {
-        formStatus.style.color = '#fca5a5';
-        formStatus.textContent = 'Please enter your name and message before sending.';
+      if (!fname || !email || !message) {
+        setStatus('Please fill in your name, email, and message.', 'error');
+        return;
+      }
+      if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+        setStatus('Please enter a valid email address so I can reply.', 'error');
         return;
       }
 
-      const subject = encodeURIComponent(`Portfolio message from ${fname} ${lname}`.trim());
-      const body = encodeURIComponent(msg);
-      window.location.href = `mailto:sumailasherif@gmail.com?subject=${subject}&body=${body}`;
+      const openMailClient = () => {
+        const subject = encodeURIComponent(`Portfolio message from ${fullName}`);
+        const body = encodeURIComponent(`${message}\n\n— ${fullName}\n${email}`);
+        window.location.href = `mailto:${OWNER_EMAIL}?subject=${subject}&body=${body}`;
+        setStatus('Opening your email client to finish sending — thank you!');
+      };
 
-      formStatus.style.color = '#86efac';
-      formStatus.textContent = 'Opening your email client to send your message — thank you!';
-      contactForm.reset();
+      if (submitBtn) {
+        submitBtn.disabled = true;
+        submitBtn.textContent = 'Sending...';
+      }
+      setStatus('Sending your message...', 'pending');
+
+      try {
+        const response = await fetch(FORM_ENDPOINT, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+          body: JSON.stringify({
+            name: fullName,
+            email,
+            message,
+            _subject: `Portfolio message from ${fullName}`,
+            _template: 'table',
+            _captcha: 'false',
+          }),
+        });
+        let payload = null;
+        try {
+          payload = await response.json();
+        } catch (_) {
+          payload = null;
+        }
+        const succeeded = response.ok && payload && String(payload.success) !== 'false';
+        if (!succeeded) throw new Error('Form service unavailable');
+
+        setStatus("Message sent — thank you! I'll reply as soon as I can.");
+        contactForm.reset();
+      } catch (err) {
+        openMailClient();
+      } finally {
+        if (submitBtn) {
+          submitBtn.disabled = false;
+          submitBtn.innerHTML = defaultBtnLabel;
+        }
+      }
     });
   }
 })();

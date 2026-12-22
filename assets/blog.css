@@ -1,4 +1,4 @@
-/* Blog Page — Untitled UI Editorial Inspiration connected to Portfolio tokens */
+/* Blog Page â€” Untitled UI Editorial Inspiration connected to Portfolio tokens */
 
 .blog-main {
   padding-top: 108px;
@@ -123,6 +123,37 @@
   transform: translateX(4px);
 }
 
+.featured-card:focus-within {
+  box-shadow: 0 0 0 3px rgba(20, 20, 250, 0.55), 0 20px 50px rgba(15, 23, 42, 0.08);
+}
+
+/* Real buttons inside headings; their stretched ::after covers the whole card */
+.card-open {
+  appearance: none;
+  border: none;
+  background: none;
+  padding: 0;
+  margin: 0;
+  font: inherit;
+  letter-spacing: inherit;
+  line-height: inherit;
+  color: inherit;
+  text-align: inherit;
+  cursor: pointer;
+}
+
+.card-open:focus-visible {
+  outline: none;
+}
+
+.featured-open::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  cursor: pointer;
+}
+
 /* Recent Posts Header + Monochrome Filter Bar + Search */
 .blog-grid-section {
   padding: 8px 0 84px;
@@ -181,6 +212,7 @@
   outline: none;
   border-color: #101828;
   background: #ffffff;
+  box-shadow: 0 0 0 3px rgba(20, 20, 250, 0.18);
 }
 
 .topic-filter-row {
@@ -211,6 +243,16 @@
   color: #ffffff;
 }
 
+.topic-pill:focus-visible,
+.btn-load-more:focus-visible,
+.btn-subscribe:focus-visible,
+.btn-portfolio-ghost:focus-visible,
+.reader-close-btn:focus-visible,
+.sitemap-col button:focus-visible {
+  outline: 2px solid var(--accent-cobalt);
+  outline-offset: 3px;
+}
+
 /* 3-Column Flat Borderless Editorial Grid (Untitled UI Style) */
 .posts-grid {
   display: grid;
@@ -220,12 +262,25 @@
 }
 
 .post-card {
+  position: relative;
   display: flex;
   flex-direction: column;
   gap: 14px;
   background: transparent;
   border: none;
   cursor: pointer;
+}
+
+.post-open::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  cursor: pointer;
+}
+
+.post-card:focus-within .post-thumb {
+  box-shadow: 0 0 0 3px rgba(20, 20, 250, 0.4);
 }
 
 .post-thumb {
@@ -244,7 +299,8 @@
   transition: transform 0.55s var(--ease-editorial);
 }
 
-.post-card:hover .post-thumb img {
+.post-card:hover .post-thumb img,
+.post-card:focus-within .post-thumb img {
   transform: scale(1.04);
 }
 
@@ -285,7 +341,8 @@
   transition: color 0.2s ease;
 }
 
-.post-card:hover .post-title {
+.post-card:hover .post-title,
+.post-card:focus-within .post-title {
   color: var(--accent-cobalt);
 }
 
@@ -428,6 +485,7 @@
 .newsletter-inline input:focus {
   outline: none;
   border-color: #b4f488;
+  box-shadow: 0 0 0 3px rgba(180, 244, 136, 0.25);
 }
 
 .btn-subscribe {
@@ -481,12 +539,12 @@
   border-bottom: 1px solid rgba(255, 255, 255, 0.12);
 }
 
-.sitemap-col h4 {
+.sitemap-col h3 {
   font-size: 0.78rem;
   font-weight: 700;
   text-transform: uppercase;
   letter-spacing: 0.08em;
-  color: #71717a;
+  color: #a1a1aa;
   margin-bottom: 14px;
 }
 
@@ -722,5 +780,27 @@
   .posts-grid,
   .footer-sitemap {
     grid-template-columns: 1fr;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .featured-card img,
+  .post-thumb img,
+  .featured-arrow,
+  .topic-pill,
+  .btn-load-more,
+  .btn-subscribe,
+  .btn-portfolio-ghost,
+  .post-title,
+  .post-title-arrow {
+    transition: none;
+  }
+  .reader-sheet {
+    animation: none;
+  }
+  .featured-card:hover img,
+  .post-card:hover .post-thumb img,
+  .post-card:focus-within .post-thumb img {
+    transform: none;
   }
 }

@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://sumailasherif.github.io/My_Portforlio_site/sitemap.xml

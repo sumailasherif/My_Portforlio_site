@@ -3,16 +3,57 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Sherif Mohammed Sumaila | Portfolio</title>
+  <title>Sherif Mohammed Sumaila | Software &amp; Ventures Portfolio</title>
+  <meta name="description" content="Portfolio of Sherif Mohammed Sumaila — Computer Science student at ALCHE in Mauritius, ERP intern at RT Knits, founder of Grabbit Express, and builder of practical software and ventures.">
+  <meta name="author" content="Sherif Mohammed Sumaila">
+  <meta name="theme-color" content="#ffffff">
+  <link rel="canonical" href="https://sumailasherif.github.io/My_Portforlio_site/">
+
+  <!-- Open Graph / Social sharing -->
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://sumailasherif.github.io/My_Portforlio_site/">
+  <meta property="og:title" content="Sherif Mohammed Sumaila | Software &amp; Ventures Portfolio">
+  <meta property="og:description" content="Computer Science student at ALCHE, ERP intern at RT Knits, founder of Grabbit Express. Live apps, case studies, and essays on tech, Islam, science, motivation, and business.">
+  <meta property="og:image" content="https://sumailasherif.github.io/My_Portforlio_site/assets/img/sherif-portrait-main.jpg">
+  <meta property="og:image:alt" content="Sherif Mohammed Sumaila">
+  <meta property="og:site_name" content="Sherif Mohammed Sumaila">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Sherif Mohammed Sumaila | Software &amp; Ventures Portfolio">
+  <meta name="twitter:description" content="Computer Science student at ALCHE, ERP intern at RT Knits, founder of Grabbit Express. Live apps, case studies, and essays.">
+  <meta name="twitter:image" content="https://sumailasherif.github.io/My_Portforlio_site/assets/img/sherif-portrait-main.jpg">
+
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230a0a0a'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' fill='%23ffffff' font-family='sans-serif' font-weight='800' font-size='26'%3ESS%3C/text%3E%3C/svg%3E">
 
-  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css">
+  <link rel="stylesheet" href="assets/vendor/bootstrap-icons.css">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="preload" as="image" href="assets/img/sherif-portrait-main.jpg">
   <link rel="stylesheet" href="assets/styles.css">
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Person",
+    "name": "Sherif Mohammed Sumaila",
+    "url": "https://sumailasherif.github.io/My_Portforlio_site/",
+    "image": "https://sumailasherif.github.io/My_Portforlio_site/assets/img/sherif-portrait-main.jpg",
+    "jobTitle": "Computer Science Student & Founder",
+    "description": "Computer Science student at ALCHE in Mauritius, ERP intern at RT Knits, founder of Grabbit Express, and co-founder of Loudicles.",
+    "alumniOf": "The African Leadership College of Higher Education (ALCHE)",
+    "address": { "@type": "PostalAddress", "addressLocality": "Pamplemousses", "addressCountry": "MU" },
+    "sameAs": [
+      "https://github.com/sumailasherif",
+      "https://www.linkedin.com/in/sherif-sumaila-409594319/",
+      "https://x.com/deee_eeen10",
+      "https://www.instagram.com/deee.en11"
+    ]
+  }
+  </script>
 </head>
 <body>
+  <a class="skip-link" href="#main-content">Skip to content</a>
+
   <!-- Top Cobalt Scroll Progress -->
   <div class="scroll-progress" aria-hidden="true">
     <div class="scroll-progress-bar" id="scrollProgressBar"></div>
@@ -34,7 +75,7 @@
     </nav>
   </header>
 
-  <main>
+  <main id="main-content" tabindex="-1">
     <!-- Hero — Crisp White Editorial + Arms-Crossed Portrait + Floating Availability Card -->
     <section id="home" class="hero-section">
       <div class="container">
@@ -77,7 +118,7 @@
 
           <div class="hero-portrait-wrap reveal">
             <div class="hero-portrait-card">
-              <img src="assets/img/sherif-portrait-main.jpg" alt="Sherif Mohammed Sumaila">
+              <img src="assets/img/sherif-portrait-main.jpg" alt="Sherif Mohammed Sumaila" width="682" height="1024" fetchpriority="high" decoding="async">
             </div>
             <div class="availability-card">
               <span class="avail-status"><span class="avail-dot" aria-hidden="true"></span> Open to collaborate</span>
@@ -117,18 +158,18 @@
           </a>
         </div>
 
-        <div class="project-filter-bar reveal" role="tablist" aria-label="Filter projects">
-          <button class="filter-pill active" data-filter="all" type="button">All <span class="filter-count">8</span></button>
-          <button class="filter-pill" data-filter="web" type="button">Live Web Apps <span class="filter-count">4</span></button>
-          <button class="filter-pill" data-filter="systems" type="button">AI &amp; Python <span class="filter-count">4</span></button>
+        <div class="project-filter-bar reveal" role="group" aria-label="Filter projects">
+          <button class="filter-pill active" data-filter="all" type="button" aria-pressed="true">All <span class="filter-count">8</span></button>
+          <button class="filter-pill" data-filter="web" type="button" aria-pressed="false">Live Web Apps <span class="filter-count">4</span></button>
+          <button class="filter-pill" data-filter="systems" type="button" aria-pressed="false">AI &amp; Python <span class="filter-count">4</span></button>
         </div>
 
         <div class="projects-bento-grid">
           <!-- 1. SolarSkin -->
-          <article class="bento-card reveal" data-category="web" data-project-id="solarskin" tabindex="0" role="button" aria-label="Open SolarSkin project details">
+          <article class="bento-card reveal" data-category="web" data-project-id="solarskin">
             <div class="bento-card-top">
               <div class="bento-card-meta">
-                <h3 class="bento-title">SolarSkin</h3>
+                <h3 class="bento-title"><button type="button" class="bento-open" aria-haspopup="dialog">SolarSkin</button></h3>
                 <p class="bento-summary">Public sensor dashboard &amp; energy model for ventilated solar facade retrofits across 4 countries.</p>
                 <div class="bento-tags">
                   <span>Climate Tech</span>
@@ -140,16 +181,16 @@
             </div>
             <div class="bento-visual stage-angled-right">
               <div class="bento-shot">
-                <img src="assets/img/preview-solarskin.png" alt="SolarSkin Live Dashboard" loading="lazy">
+                <img src="assets/img/preview-solarskin.webp" alt="SolarSkin Live Dashboard" width="1000" height="625" decoding="async">
               </div>
             </div>
           </article>
 
           <!-- 2. DeenFlow -->
-          <article class="bento-card reveal" data-category="web" data-project-id="deenflow" tabindex="0" role="button" aria-label="Open DeenFlow project details">
+          <article class="bento-card reveal" data-category="web" data-project-id="deenflow">
             <div class="bento-card-top">
               <div class="bento-card-meta">
-                <h3 class="bento-title">DeenFlow</h3>
+                <h3 class="bento-title"><button type="button" class="bento-open" aria-haspopup="dialog">DeenFlow</button></h3>
                 <p class="bento-summary">Daily productivity PWA unifying classes, work, prayer times, Quran goals, and Ramadan schedules.</p>
                 <div class="bento-tags">
                   <span>Web App</span>
@@ -161,16 +202,16 @@
             </div>
             <div class="bento-visual stage-tilted-fan">
               <div class="bento-shot">
-                <img src="assets/img/preview-deenflow.png" alt="DeenFlow Live App" loading="lazy">
+                <img src="assets/img/preview-deenflow.webp" alt="DeenFlow Live App" width="1000" height="625" decoding="async">
               </div>
             </div>
           </article>
 
           <!-- 3. The Data Diaries With Dee -->
-          <article class="bento-card reveal" data-category="web" data-project-id="datadiaries" tabindex="0" role="button" aria-label="Open The Data Diaries With Dee project details">
+          <article class="bento-card reveal" data-category="web" data-project-id="datadiaries">
             <div class="bento-card-top">
               <div class="bento-card-meta">
-                <h3 class="bento-title">The Data Diaries</h3>
+                <h3 class="bento-title"><button type="button" class="bento-open" aria-haspopup="dialog">The Data Diaries</button></h3>
                 <p class="bento-summary">Website &amp; course hub for a Ghana-based data and AI learning community with 50+ trained learners.</p>
                 <div class="bento-tags">
                   <span>Community</span>
@@ -181,16 +222,16 @@
             </div>
             <div class="bento-visual stage-centered-frame">
               <div class="bento-shot">
-                <img src="assets/img/preview-datadiaries.png" alt="The Data Diaries With Dee Website" loading="lazy">
+                <img src="assets/img/preview-datadiaries.webp" alt="The Data Diaries With Dee Website" width="1000" height="625" loading="lazy" decoding="async">
               </div>
             </div>
           </article>
 
           <!-- 4. Lekont -->
-          <article class="bento-card reveal" data-category="web" data-project-id="lekont" tabindex="0" role="button" aria-label="Open Lekont project details">
+          <article class="bento-card reveal" data-category="web" data-project-id="lekont">
             <div class="bento-card-top">
               <div class="bento-card-meta">
-                <h3 class="bento-title">Lekont AI</h3>
+                <h3 class="bento-title"><button type="button" class="bento-open" aria-haspopup="dialog">Lekont AI</button></h3>
                 <p class="bento-summary">Bilingual invoice &amp; payslip intelligence platform for SMEs built during the NPCC AI Startups Lab.</p>
                 <div class="bento-tags">
                   <span>SME Tool</span>
@@ -207,16 +248,16 @@
                 <span style="background:#e0e7ff"></span>
               </div>
               <div class="bento-shot">
-                <img src="assets/img/preview-lekont.png" alt="Lekont SME Back-Office App" loading="lazy">
+                <img src="assets/img/preview-lekont.webp" alt="Lekont SME Back-Office App" width="1000" height="625" loading="lazy" decoding="async">
               </div>
             </div>
           </article>
 
           <!-- 5. RT Knits CMMS -->
-          <article class="bento-card reveal" data-category="systems" data-project-id="rtknits" tabindex="0" role="button" aria-label="Open RT Knits Maintenance CMMS project details">
+          <article class="bento-card reveal" data-category="systems" data-project-id="rtknits">
             <div class="bento-card-top">
               <div class="bento-card-meta">
-                <h3 class="bento-title">RT Knits CMMS</h3>
+                <h3 class="bento-title"><button type="button" class="bento-open" aria-haspopup="dialog">RT Knits CMMS</button></h3>
                 <p class="bento-summary">Multilingual WhatsApp fault-reporting &amp; urgency triage backend covering 1,700 factory workers.</p>
                 <div class="bento-tags">
                   <span>CBBR &amp; NATEC</span>
@@ -227,16 +268,16 @@
             </div>
             <div class="bento-visual stage-angled-left">
               <div class="bento-shot">
-                <img src="assets/img/rtknits.png" alt="RT Knits Maintenance Triage" loading="lazy">
+                <img src="assets/img/rtknits.webp" alt="RT Knits Maintenance Triage" width="1000" height="965" loading="lazy" decoding="async">
               </div>
             </div>
           </article>
 
           <!-- 6. Z-Score Analyzer -->
-          <article class="bento-card reveal" data-category="systems" data-project-id="zscore" tabindex="0" role="button" aria-label="Open Z-Score Student Analyzer project details">
+          <article class="bento-card reveal" data-category="systems" data-project-id="zscore">
             <div class="bento-card-top">
               <div class="bento-card-meta">
-                <h3 class="bento-title">Z-Score Analyzer</h3>
+                <h3 class="bento-title"><button type="button" class="bento-open" aria-haspopup="dialog">Z-Score Analyzer</button></h3>
                 <p class="bento-summary">Statistical exam diagnostics in Python identifying students who need support with visual charts.</p>
                 <div class="bento-tags">
                   <span>Python</span>
@@ -247,16 +288,16 @@
             </div>
             <div class="bento-visual stage-centered-frame stage-contain">
               <div class="bento-shot">
-                <img src="assets/img/zscore.png" alt="Z-Score Student Performance Analyzer" loading="lazy">
+                <img src="assets/img/zscore.webp" alt="Z-Score Student Performance Analyzer" width="827" height="665" loading="lazy" decoding="async">
               </div>
             </div>
           </article>
 
           <!-- 7. Budget Tracker CLI -->
-          <article class="bento-card reveal" data-category="systems" data-project-id="budgettracker" tabindex="0" role="button" aria-label="Open Budget Tracker CLI project details">
+          <article class="bento-card reveal" data-category="systems" data-project-id="budgettracker">
             <div class="bento-card-top">
               <div class="bento-card-meta">
-                <h3 class="bento-title">Budget Tracker CLI</h3>
+                <h3 class="bento-title"><button type="button" class="bento-open" aria-haspopup="dialog">Budget Tracker CLI</button></h3>
                 <p class="bento-summary">Object-oriented Python terminal app for logging income, filtering expenses, and category rollups.</p>
                 <div class="bento-tags">
                   <span>Python</span>
@@ -267,16 +308,16 @@
             </div>
             <div class="bento-visual stage-angled-right stage-contain">
               <div class="bento-shot">
-                <img src="assets/img/budgettracker.png" alt="Budget Tracker CLI" loading="lazy">
+                <img src="assets/img/budgettracker.webp" alt="Budget Tracker CLI" width="601" height="402" loading="lazy" decoding="async">
               </div>
             </div>
           </article>
 
           <!-- 8. Hotel Booking System -->
-          <article class="bento-card reveal" data-category="systems" data-project-id="hotel" tabindex="0" role="button" aria-label="Open Hotel Booking System project details">
+          <article class="bento-card reveal" data-category="systems" data-project-id="hotel">
             <div class="bento-card-top">
               <div class="bento-card-meta">
-                <h3 class="bento-title">Hotel Booking System</h3>
+                <h3 class="bento-title"><button type="button" class="bento-open" aria-haspopup="dialog">Hotel Booking System</button></h3>
                 <p class="bento-summary">Modular room reservation &amp; guest check-in engine with availability tracking and CSV persistence.</p>
                 <div class="bento-tags">
                   <span>Python</span>
@@ -287,7 +328,7 @@
             </div>
             <div class="bento-visual stage-tilted-fan stage-contain-dark">
               <div class="bento-shot">
-                <img src="assets/img/hotel.png" alt="Hotel Booking System" loading="lazy">
+                <img src="assets/img/hotel.webp" alt="Hotel Booking System" width="442" height="297" loading="lazy" decoding="async">
               </div>
             </div>
           </article>
@@ -298,14 +339,14 @@
           <h3 class="archive-heading">Community work</h3>
           <div class="mini-grid mini-grid-2">
             <div class="mini-card reveal">
-              <img src="assets/img/giveback.jpg" alt="Mastercard Giveback Project" class="mini-img">
+              <img src="assets/img/giveback.webp" alt="Mastercard Giveback Project" class="mini-img" width="1000" height="666" loading="lazy" decoding="async">
               <div class="mini-body">
                 <h4>Mastercard Giveback</h4>
                 <p>School supply drives, basic digital skills sessions, and direct family support.</p>
               </div>
             </div>
             <div class="mini-card reveal">
-              <img src="assets/img/maison.jpg" alt="Maison Dawah Food Distribution" class="mini-img">
+              <img src="assets/img/maison.webp" alt="Maison Dawah Food Distribution" class="mini-img" width="1000" height="750" loading="lazy" decoding="async">
               <div class="mini-body">
                 <h4>Maison Dawah &amp; BHOG</h4>
                 <p>Helping pack and distribute meals and supplies during local community drives.</p>
@@ -326,13 +367,13 @@
               <h2 class="editorial-heading">I like fixing <span class="serif-accent">practical problems.</span></h2>
             </div>
             <figure class="about-portrait-card">
-              <img src="assets/img/sherif-portrait-smile.jpg" alt="Sherif Mohammed Sumaila smiling portrait">
+              <img src="assets/img/sherif-portrait-smile.webp" alt="Sherif Mohammed Sumaila smiling portrait" width="900" height="900" loading="lazy" decoding="async">
             </figure>
           </div>
 
           <div class="about-body reveal">
             <p>
-              I grew up in Ghana. Before university, I spent four years teaching math at my old school while studying on the side, which eventually earned me a full scholarship to study Computer Science at <strong>The African Leadership University (ALCHE)</strong> in Mauritius.
+              I grew up in Ghana. Before university, I spent four years teaching math at my old school while studying on the side, which eventually earned me a full scholarship to study Computer Science at <strong>The African Leadership College of Higher Education (ALCHE)</strong> in Mauritius.
             </p>
             <p>
               These days I spend most of my time writing code, running <strong>Grabbit Express</strong> (our 100% electric delivery service), working on <strong>Loudicles</strong> with my co-founder, and helping other student builders through <strong>Hult Prize at ALCHE</strong> and <strong>GDG on Campus</strong>.
@@ -379,7 +420,7 @@
             <div class="exp-content">
               <div class="exp-head">
                 <div class="exp-logo-frame exp-logo-light">
-                  <img src="assets/img/rtknits-logo.png" alt="RT Knits Ltd">
+                  <img src="assets/img/rtknits-logo.png" alt="RT Knits Ltd" width="447" height="447" loading="lazy" decoding="async">
                 </div>
                 <div class="exp-title-wrap">
                   <h3>ERP Intern</h3>
@@ -396,7 +437,7 @@
             <div class="exp-content">
               <div class="exp-head">
                 <div class="exp-logo-frame exp-logo-hult-img">
-                  <img src="assets/img/hultprize-alche.jpg" alt="Hult Prize at ALCHE">
+                  <img src="assets/img/hultprize-alche.jpg" alt="Hult Prize at ALCHE" width="1024" height="256" loading="lazy" decoding="async">
                 </div>
                 <div class="exp-title-wrap">
                   <h3>Campus Director</h3>
@@ -413,7 +454,7 @@
             <div class="exp-content">
               <div class="exp-head">
                 <div class="exp-logo-frame exp-logo-light">
-                  <img src="assets/img/gdg-alche.png" alt="GDG On Campus ALCHE">
+                  <img src="assets/img/gdg-alche.png" alt="GDG On Campus ALCHE" width="200" height="200" loading="lazy" decoding="async">
                 </div>
                 <div class="exp-title-wrap">
                   <h3>Sponsorship &amp; Speakers Lead</h3>
@@ -430,7 +471,7 @@
             <div class="exp-content">
               <div class="exp-head">
                 <div class="exp-logo-frame exp-logo-dark">
-                  <img src="assets/img/grabbitblack.png" alt="Grabbit Express">
+                  <img src="assets/img/grabbitblack.webp" alt="Grabbit Express" width="240" height="240" loading="lazy" decoding="async">
                 </div>
                 <div class="exp-title-wrap">
                   <h3>Founder</h3>
@@ -447,7 +488,7 @@
             <div class="exp-content">
               <div class="exp-head">
                 <div class="exp-logo-frame exp-logo-light">
-                  <img src="assets/img/loudicles.jpg" alt="Loudicles">
+                  <img src="assets/img/loudicles.jpg" alt="Loudicles" width="200" height="200" loading="lazy" decoding="async">
                 </div>
                 <div class="exp-title-wrap">
                   <h3>Co-Founder</h3>
@@ -464,7 +505,7 @@
             <div class="exp-content">
               <div class="exp-head">
                 <div class="exp-logo-frame exp-logo-navy">
-                  <img src="assets/img/data.jpg" alt="The Data Diaries With Dee">
+                  <img src="assets/img/data.jpg" alt="The Data Diaries With Dee" width="200" height="200" loading="lazy" decoding="async">
                 </div>
                 <div class="exp-title-wrap">
                   <h3>AI / Entrepreneurship Lead &amp; Content Manager</h3>
@@ -481,7 +522,7 @@
             <div class="exp-content">
               <div class="exp-head">
                 <div class="exp-logo-frame exp-logo-light">
-                  <img src="assets/img/alchelogo.jpg" alt="ALCHE">
+                  <img src="assets/img/alchelogo.jpg" alt="ALCHE" width="200" height="200" loading="lazy" decoding="async">
                 </div>
                 <div class="exp-title-wrap">
                   <h3>Student Success Intern &amp; SRC Publicity Co-Chair</h3>
@@ -498,7 +539,7 @@
             <div class="exp-content">
               <div class="exp-head">
                 <div class="exp-logo-frame exp-logo-light">
-                  <img src="assets/img/divas.jpg" alt="Divas in AI">
+                  <img src="assets/img/divas.jpg" alt="Divas in AI" width="200" height="200" loading="lazy" decoding="async">
                 </div>
                 <div class="exp-title-wrap">
                   <h3>Research Intern</h3>
@@ -515,7 +556,7 @@
             <div class="exp-content">
               <div class="exp-head">
                 <div class="exp-logo-frame exp-logo-light">
-                  <img src="assets/img/beta.jpg" alt="Beta Mentor Africa">
+                  <img src="assets/img/beta.jpg" alt="Beta Mentor Africa" width="200" height="200" loading="lazy" decoding="async">
                 </div>
                 <div class="exp-title-wrap">
                   <h3>Mentor &amp; Program Assistant</h3>
@@ -532,7 +573,7 @@
             <div class="exp-content">
               <div class="exp-head">
                 <div class="exp-logo-frame exp-logo-blue">
-                  <img src="assets/img/alx.jpg" alt="ALX Ghana">
+                  <img src="assets/img/alx.jpg" alt="ALX Ghana" width="200" height="200" loading="lazy" decoding="async">
                 </div>
                 <div class="exp-title-wrap">
                   <h3>Support Call Volunteer</h3>
@@ -549,7 +590,7 @@
             <div class="exp-content">
               <div class="exp-head">
                 <div class="exp-logo-frame exp-logo-light">
-                  <img src="assets/img/aframisco.jpg" alt="African American Islamic Institute">
+                  <img src="assets/img/aframisco.jpg" alt="African American Islamic Institute" width="640" height="660" loading="lazy" decoding="async">
                 </div>
                 <div class="exp-title-wrap">
                   <h3>Mathematics &amp; Computing Educator</h3>
@@ -592,7 +633,7 @@
         <div class="impact-grid">
           <article class="impact-card reveal">
             <div class="impact-media">
-              <img src="assets/img/giveback.jpg" alt="Mastercard Giveback Project outreach with students and children">
+              <img src="assets/img/giveback.webp" alt="Mastercard Giveback Project outreach with students and children" width="1000" height="666" loading="lazy" decoding="async">
               <span class="impact-pill">Social Impact</span>
             </div>
             <div class="impact-body">
@@ -603,7 +644,7 @@
 
           <article class="impact-card reveal">
             <div class="impact-media">
-              <img src="assets/img/maison.jpg" alt="Maison Dawah food distribution packages">
+              <img src="assets/img/maison.webp" alt="Maison Dawah food distribution packages" width="1000" height="750" loading="lazy" decoding="async">
               <span class="impact-pill">Crisis Logistics</span>
             </div>
             <div class="impact-body">
@@ -614,7 +655,7 @@
 
           <article class="impact-card reveal">
             <div class="impact-media impact-media-contain">
-              <img src="assets/img/bhogimpact.jpg" alt="BHOG Foundation impact: 6,000+ beneficiaries, 20+ communities, 100+ volunteers, 5,000+ meals provided">
+              <img src="assets/img/bhogimpact.jpg" alt="BHOG Foundation impact: 6,000+ beneficiaries, 20+ communities, 100+ volunteers, 5,000+ meals provided" width="1668" height="772" loading="lazy" decoding="async">
               <span class="impact-pill">Community Care</span>
             </div>
             <div class="impact-body">
@@ -635,7 +676,7 @@
             <div class="extra-card reveal">
               <div class="extra-card-head">
                 <div class="exp-logo-frame exp-logo-sm exp-logo-light">
-                  <img src="assets/img/beta.jpg" alt="Beta Mentor Africa">
+                  <img src="assets/img/beta.jpg" alt="Beta Mentor Africa" width="200" height="200" loading="lazy" decoding="async">
                 </div>
                 <div>
                   <h4>Beta Mentor Africa</h4>
@@ -648,7 +689,7 @@
             <div class="extra-card reveal">
               <div class="extra-card-head">
                 <div class="exp-logo-frame exp-logo-sm exp-logo-light">
-                  <img src="assets/img/bhog.jpg" alt="BHOG Foundation">
+                  <img src="assets/img/bhog.jpg" alt="BHOG Foundation" width="100" height="100" loading="lazy" decoding="async">
                 </div>
                 <div>
                   <h4>BHOG Foundation</h4>
@@ -661,7 +702,7 @@
             <div class="extra-card reveal">
               <div class="extra-card-head">
                 <div class="exp-logo-frame exp-logo-sm exp-logo-blue">
-                  <img src="assets/img/alx.jpg" alt="ALX Ghana">
+                  <img src="assets/img/alx.jpg" alt="ALX Ghana" width="200" height="200" loading="lazy" decoding="async">
                 </div>
                 <div>
                   <h4>ALX Ghana</h4>
@@ -674,7 +715,7 @@
             <div class="extra-card reveal">
               <div class="extra-card-head">
                 <div class="exp-logo-frame exp-logo-sm exp-logo-hult-img">
-                  <img src="assets/img/hultprize-alche.jpg" alt="Hult Prize at ALCHE">
+                  <img src="assets/img/hultprize-alche.jpg" alt="Hult Prize at ALCHE" width="1024" height="256" loading="lazy" decoding="async">
                 </div>
                 <div>
                   <h4>Hult Prize at ALCHE</h4>
@@ -687,7 +728,7 @@
             <div class="extra-card reveal">
               <div class="extra-card-head">
                 <div class="exp-logo-frame exp-logo-sm exp-logo-light">
-                  <img src="assets/img/gdg-alche.png" alt="GDG On Campus ALCHE">
+                  <img src="assets/img/gdg-alche.png" alt="GDG On Campus ALCHE" width="200" height="200" loading="lazy" decoding="async">
                 </div>
                 <div>
                   <h4>GDG On Campus ALCHE</h4>
@@ -700,7 +741,7 @@
             <div class="extra-card reveal">
               <div class="extra-card-head">
                 <div class="exp-logo-frame exp-logo-sm exp-logo-light">
-                  <img src="assets/img/alchelogo.jpg" alt="ALCHE Student Government &amp; Social Transformation">
+                  <img src="assets/img/alchelogo.jpg" alt="ALCHE Student Government &amp; Social Transformation" width="200" height="200" loading="lazy" decoding="async">
                 </div>
                 <div>
                   <h4>ALCHE SRC &amp; Social Transformation</h4>
@@ -721,19 +762,19 @@
 
           <div class="conf-grid">
             <div class="conf-tile reveal">
-              <img src="assets/img/all.jpg" alt="AllMyT Summit 2026">
+              <img src="assets/img/all.webp" alt="AllMyT Summit 2026" width="644" height="900" loading="lazy" decoding="async">
               <span>AllMyT Summit 2026</span>
             </div>
             <div class="conf-tile reveal">
-              <img src="assets/img/baobab1.jpg" alt="Baobab Conference 2025">
+              <img src="assets/img/baobab1.webp" alt="Baobab Conference 2025" width="675" height="900" loading="lazy" decoding="async">
               <span>Baobab Conference 2025</span>
             </div>
             <div class="conf-tile reveal">
-              <img src="assets/img/bold.jpg" alt="Bold Summit 2025">
+              <img src="assets/img/bold.webp" alt="Bold Summit 2025" width="449" height="1000" loading="lazy" decoding="async">
               <span>Bold Summit 2025</span>
             </div>
             <div class="conf-tile reveal">
-              <img src="assets/img/devconference.jpg" alt="Developers Conference 2025">
+              <img src="assets/img/devconference.webp" alt="Developers Conference 2025" width="900" height="900" loading="lazy" decoding="async">
               <span>Developers Conference 2025</span>
             </div>
           </div>
@@ -754,11 +795,11 @@
         <div class="edu-grid">
           <div class="edu-card reveal">
             <div class="edu-card-top">
-              <img src="assets/img/alche.jpg" alt="ALCHE" class="edu-logo">
+              <img src="assets/img/alche.jpg" alt="ALCHE" class="edu-logo" width="597" height="335" loading="lazy" decoding="async">
               <span class="exp-badge current">2025-2029</span>
             </div>
             <h3>BSc (Hons) Computer Science</h3>
-            <p class="edu-inst">The African Leadership University (ALCHE)</p>
+            <p class="edu-inst">The African Leadership College of Higher Education (ALCHE)</p>
             <p class="edu-note">Full-scholarship CS student. Active with the SRC Election Commission and campus tech clubs.</p>
           </div>
 
@@ -774,7 +815,7 @@
 
           <div class="edu-card reveal">
             <div class="edu-card-top">
-              <img src="assets/img/ventureslabalu.jpeg" alt="ALU Ventures Lab" class="edu-logo">
+              <img src="assets/img/ventureslabalu.jpeg" alt="ALU Ventures Lab" class="edu-logo" width="864" height="227" loading="lazy" decoding="async">
               <span class="exp-badge">2026</span>
             </div>
             <h3>Incubator Cohort Member</h3>
@@ -784,7 +825,7 @@
 
           <div class="edu-card reveal">
             <div class="edu-card-top">
-              <img src="assets/img/alibaba.png" alt="Alibaba Global Initiatives" class="edu-logo">
+              <img src="assets/img/alibaba.png" alt="Alibaba Global Initiatives" class="edu-logo" width="484" height="413" loading="lazy" decoding="async">
               <span class="exp-badge">2026</span>
             </div>
             <h3>Digital Entrepreneurship</h3>
@@ -794,7 +835,7 @@
 
           <div class="edu-card reveal">
             <div class="edu-card-top">
-              <img src="assets/img/aspire.jpg" alt="Aspire Institute" class="edu-logo">
+              <img src="assets/img/aspire.jpg" alt="Aspire Institute" class="edu-logo" width="666" height="460" loading="lazy" decoding="async">
               <span class="exp-badge">2025</span>
             </div>
             <h3>Aspire Leaders Fellow</h3>
@@ -807,7 +848,7 @@
 
           <div class="edu-card reveal">
             <div class="edu-card-top">
-              <img src="assets/img/alx.jpg" alt="ALX Pathway" class="edu-logo">
+              <img src="assets/img/alx.jpg" alt="ALX Pathway" class="edu-logo" width="200" height="200" loading="lazy" decoding="async">
               <span class="exp-badge">2024-2026</span>
             </div>
             <h3>ALX Pathway, YALI &amp; HP LIFE</h3>
@@ -834,25 +875,25 @@
 
         <div class="skills-grid">
           <div class="stack-card reveal">
-            <h4>Backend &amp; Data</h4>
+            <h3>Backend &amp; Data</h3>
             <div class="pill-wrap">
               <span>Python</span><span>FastAPI</span><span>PostgreSQL</span><span>Supabase</span><span>Data Analysis</span><span>Git / GitHub</span>
             </div>
           </div>
           <div class="stack-card reveal">
-            <h4>Frontend &amp; Web</h4>
+            <h3>Frontend &amp; Web</h3>
             <div class="pill-wrap">
               <span>TypeScript</span><span>React</span><span>Next.js</span><span>Vite</span><span>HTML / CSS</span><span>Tailwind / Bootstrap</span><span>Vercel</span>
             </div>
           </div>
           <div class="stack-card reveal">
-            <h4>Operations &amp; Ventures</h4>
+            <h3>Operations &amp; Ventures</h3>
             <div class="pill-wrap">
               <span>ERP Workflows</span><span>Last-Mile Logistics</span><span>Unit Economics</span><span>Sponsorships</span><span>Team Management</span>
             </div>
           </div>
           <div class="stack-card reveal">
-            <h4>Teaching &amp; Community</h4>
+            <h3>Teaching &amp; Community</h3>
             <div class="pill-wrap">
               <span>Mathematics</span><span>Mentorship</span><span>UN SDGs 4, 11, 17</span><span>Event Organizing</span><span>Public Speaking</span>
             </div>
@@ -904,19 +945,19 @@
 
         <div class="conf-grid">
           <div class="conf-tile reveal">
-            <img src="assets/img/sports.jpg" alt="Football with campus team" class="pos-center">
+            <img src="assets/img/sports.webp" alt="Football with campus team" class="pos-center" width="1000" height="666" loading="lazy" decoding="async">
             <span>Football</span>
           </div>
           <div class="conf-tile reveal">
-            <img src="assets/img/reading.jpg" alt="Reading books" class="pos-center">
+            <img src="assets/img/reading.webp" alt="Reading books" class="pos-center" width="506" height="900" loading="lazy" decoding="async">
             <span>Reading</span>
           </div>
           <div class="conf-tile reveal">
-            <img src="assets/img/swim.jpg" alt="Swimming" class="pos-top">
+            <img src="assets/img/swim.webp" alt="Swimming" class="pos-top" width="465" height="700" loading="lazy" decoding="async">
             <span>Swimming</span>
           </div>
           <div class="conf-tile reveal">
-            <img src="assets/img/movie.jpg" alt="Movies and cinema" class="pos-center">
+            <img src="assets/img/movie.jpg" alt="Movies and cinema" class="pos-center" width="259" height="194" loading="lazy" decoding="async">
             <span>Movies</span>
           </div>
         </div>
@@ -948,19 +989,24 @@
             <div class="form-row-2">
               <div class="field">
                 <label for="fname">First Name</label>
-                <input type="text" id="fname" name="firstname" placeholder="First name" required>
+                <input type="text" id="fname" name="firstname" placeholder="First name" autocomplete="given-name" required>
               </div>
               <div class="field">
                 <label for="lname">Last Name</label>
-                <input type="text" id="lname" name="lastname" placeholder="Last name" required>
+                <input type="text" id="lname" name="lastname" placeholder="Last name" autocomplete="family-name">
               </div>
             </div>
             <div class="field">
-              <label for="subject">Message</label>
-              <textarea id="subject" name="subject" placeholder="What are you working on?" required></textarea>
+              <label for="email">Your Email</label>
+              <input type="email" id="email" name="email" placeholder="you@example.com" autocomplete="email" required>
             </div>
-            <button type="submit" class="form-submit">Send via Email &rarr;</button>
+            <div class="field">
+              <label for="message">Message</label>
+              <textarea id="message" name="message" placeholder="What are you working on?" required></textarea>
+            </div>
+            <button type="submit" class="form-submit">Send message &rarr;</button>
             <p class="form-status" id="formStatus" role="status" aria-live="polite"></p>
+            <p class="form-note">Sends straight to my inbox. Prefer email? <a href="mailto:sumailasherif@gmail.com">sumailasherif@gmail.com</a></p>
           </form>
         </div>
 
@@ -996,7 +1042,7 @@
       <div class="modal-scroll-body" id="modalScrollBody" data-lenis-prevent>
         <div class="modal-hero-stage" id="modalHeroStage">
           <div class="modal-hero-frame">
-            <img src="" alt="" id="modalProjectImage">
+            <img alt="" id="modalProjectImage" decoding="async">
           </div>
           <span class="modal-domain-chip" id="modalDomainChip" hidden>
             <span class="modal-live-dot" aria-hidden="true"></span>
@@ -1050,7 +1096,7 @@
     </div>
   </div>
 
-  <script src="https://unpkg.com/lenis@1.1.20/dist/lenis.min.js" defer></script>
+  <script src="assets/vendor/lenis.min.js" defer></script>
   <script src="assets/main.js" defer></script>
 </body>
 </html>

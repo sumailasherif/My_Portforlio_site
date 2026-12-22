@@ -8,7 +8,7 @@
       excerpt: 'What interning on ERP systems and building a WhatsApp maintenance bot for 1,700 workers taught me about shipping tools people actually use.',
       date: '20 Dec 2026',
       readTime: '6 min read',
-      image: 'assets/img/rtknits.png',
+      image: 'assets/img/rtknits.webp',
       body: [
         'In computer science class, software usually breaks because of a missing semicolon, an unhandled null value, or an edge case you forgot to test. On a real factory floor, software fails for a much quieter reason: nobody has time to open it.',
         'When we built a maintenance triage tool for RT Knits during the CBBR & NATEC Innovation Cup, we were designing for a knitting facility with around 1,700 workers and hundreds of machines running across shifts. One maintenance coordinator was juggling calls, paper slips, and verbal reports all day. At first, our instinct as students was to design a sleek web dashboard with login screens, dropdowns, and asset ID forms.',
@@ -31,7 +31,7 @@
       excerpt: 'Why I built DeenFlow as a CS student trying to balance exams, startups, and five daily prayers without burning out.',
       date: '15 Dec 2026',
       readTime: '5 min read',
-      image: 'assets/img/preview-deenflow.png',
+      image: 'assets/img/preview-deenflow.webp',
       body: [
         'For most of my first year at university, my life lived in three separate places. My assignments and startup tasks sat in one app, my prayer times sat in another, and my Quran reading goals lived in a notebook I only remembered to open on Fridays.',
         'You can probably guess what happened whenever midterms or a pitch deadline hit. The task app screamed the loudest, so I kept telling myself I would pray in ten minutes, or catch up on my reading after finishing one more bug fix. By Isha, I was tired and frustrated with myself.',
@@ -73,7 +73,7 @@
       excerpt: 'Behind the physics, ESP32 sensor data, and emission math from our 4-country SolarSkin team in the Global Sustainability Challenge.',
       date: '27 Nov 2026',
       readTime: '5 min read',
-      image: 'assets/img/preview-solarskin.png',
+      image: 'assets/img/preview-solarskin.webp',
       body: [
         'Whenever clean energy for cities comes up, almost everyone points to rooftops. That works well for standalone houses, but walk through any dense city and look up: tall apartment blocks have tiny roofs and massive concrete walls baking in the sun all afternoon.',
         'That observation became the starting point for SolarSkin, our 4-country project for the Global Sustainability Challenge 2026-27.',
@@ -93,7 +93,7 @@
       excerpt: 'What waiting, teaching in Ghana, and watching 70% of my students hit BECE excellence taught me about patience and mastery.',
       date: '16 Nov 2026',
       readTime: '5 min read',
-      image: 'assets/img/reading.jpg',
+      image: 'assets/img/reading.webp',
       body: [
         'After finishing high school in Ghana, I did not walk straight into a university lecture hall. For four years, I went back to my alma mater — the African American Islamic Institute — and later Great Eagle Nest Academy, teaching mathematics and computing to junior high students.',
         'If I am being completely honest, there were evenings when watching peers post graduation photos while I was still marking exercise books stung a little. It is easy to convince yourself that you are falling behind when your timeline does not match everyone else’s.',
@@ -113,7 +113,7 @@
       excerpt: 'Highlighting lecture slides feels productive until exam day. Here is why active explanation changes how you learn.',
       date: '04 Nov 2026',
       readTime: '5 min read',
-      image: 'assets/img/devconference.jpg',
+      image: 'assets/img/devconference.webp',
       body: [
         'Almost every university student knows the illusion of competence: you read a chapter twice, highlight half the page in bright yellow, nod along to a YouTube video, and walk into the exam hall feeling ready — only to freeze on the very first open-ended question.',
         'Recognition is not understanding. Seeing a formula and saying "oh yeah, I remember that" uses a completely different mental muscle than reconstructing the idea from scratch.',
@@ -133,7 +133,7 @@
       excerpt: 'Why steady daily effort beats 3 a.m. burnout sprints in both faith and software engineering.',
       date: '22 Oct 2026',
       readTime: '4 min read',
-      image: 'assets/img/maison.jpg',
+      image: 'assets/img/maison.webp',
       body: [
         'Tech and startup culture loves dramatic stories about 24-hour hackathons and sleeping under desks. I have pulled my share of late nights before pitch deadlines, and I can tell you from experience: most of the code you write at 3 a.m. ends up getting rewritten at 10 a.m.',
         'What actually builds skill, character, and peace of mind is far quieter.',
@@ -152,7 +152,7 @@
       excerpt: 'Notes from running a 5-session masterclass series and mentoring student founders at ALCHE.',
       date: '10 Oct 2026',
       readTime: '5 min read',
-      image: 'assets/img/bold.jpg',
+      image: 'assets/img/bold.webp',
       body: [
         'Serving as Campus Director for Hult Prize at ALCHE this year has put me in the room with dozens of ambitious student teams. Watching teams move from a rough hallway idea to standing in front of judges has made a few patterns painfully clear.',
         '<h3>1. Talk to ten real users before touching Figma</h3>',
@@ -173,7 +173,7 @@
       excerpt: 'Exploring why model evaluation is never finished when the loss curve flattens, and how statistical checks expose hidden gaps.',
       date: '29 Sep 2026',
       readTime: '6 min read',
-      image: 'assets/img/zscore.png',
+      image: 'assets/img/zscore.webp',
       body: [
         'When you train your first machine learning classifier, it is tempting to celebrate the moment your test accuracy crosses 90%. In a toy dataset, that number feels like victory. In credit scoring, that single number can hide serious harm.',
         'While researching algorithmic bias in credit scoring — and exploring African AI policy with Divas in AI — I started looking closely at how historical lending data quietly encodes old inequalities.',
@@ -191,6 +191,8 @@
   let activeCategory = 'All';
   let searchQuery = '';
   let visibleCount = 6;
+  const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const BASE_TITLE = document.title;
 
   const featuredContainer = document.getElementById('featuredPost');
   const postsGrid = document.getElementById('postsGrid');
@@ -208,33 +210,118 @@
   const readerCover = document.getElementById('readerCover');
   const readerContent = document.getElementById('readerContent');
 
-  function openReader(postId) {
-    const post = POSTS.find((p) => p.id === postId);
-    if (!post || !readerOverlay) return;
+  // While the reader is open, make the rest of the page inert (focus trap + AT)
+  const pageRegions = [
+    document.querySelector('header.site-header'),
+    document.querySelector('main'),
+    document.getElementById('floatingTopBtn'),
+  ].filter(Boolean);
 
+  function setPageInert(isInert) {
+    pageRegions.forEach((el) => {
+      el.inert = isInert;
+    });
+  }
+
+  let lastFocusedElement = null;
+  const FALLBACK_FOCUS = () => featuredContainer?.querySelector('.card-open') || searchInput || null;
+
+  function postHash(id) {
+    return `#post/${id}`;
+  }
+
+  function getPostIdFromLocation() {
+    const match = window.location.hash.match(/^#post\/([a-z0-9-]+)$/i);
+    if (!match) return null;
+    const id = match[1].toLowerCase();
+    return POSTS.some((p) => p.id === id) ? id : null;
+  }
+
+  function renderReaderContent(post) {
     readerCategory.textContent = post.category;
     readerDate.textContent = post.date;
     readerReadTime.textContent = post.readTime;
     readerTitle.textContent = post.title;
     readerCover.src = post.image;
     readerCover.alt = post.title;
+    // Only trusted, hard-coded post bodies are ever inserted as HTML
     readerContent.innerHTML = post.body
       .map((block) => (block.startsWith('<') ? block : `<p>${block}</p>`))
       .join('');
-
-    readerOverlay.classList.add('open');
-    readerOverlay.scrollTop = 0;
-    document.body.style.overflow = 'hidden';
   }
 
-  function closeReader() {
-    if (!readerOverlay) return;
+  function openReader(postId, options = {}) {
+    const fromHistory = Boolean(options.fromHistory);
+    const post = POSTS.find((p) => p.id === postId);
+    if (!post || !readerOverlay) return;
+
+    const wasOpen = readerOverlay.classList.contains('open');
+    renderReaderContent(post);
+
+    if (!wasOpen) {
+      lastFocusedElement = fromHistory ? null : document.activeElement;
+      readerOverlay.classList.add('open');
+      readerOverlay.setAttribute('aria-hidden', 'false');
+      readerOverlay.scrollTop = 0;
+      document.body.style.overflow = 'hidden';
+      setPageInert(true);
+    }
+
+    const targetHash = postHash(post.id);
+    if (window.location.hash !== targetHash) {
+      if (fromHistory) {
+        window.history.replaceState({ postId: post.id }, '', targetHash);
+      } else {
+        window.history.pushState({ postId: post.id }, '', targetHash);
+      }
+    }
+
+    document.title = `${post.title} | Sherif Mohammed Sumaila`;
+    requestAnimationFrame(() => {
+      if (readerCloseBtn) readerCloseBtn.focus({ preventScroll: true });
+    });
+  }
+
+  function closeReader(options = {}) {
+    const fromHistory = Boolean(options.fromHistory);
+    if (!readerOverlay || !readerOverlay.classList.contains('open')) return;
+
     readerOverlay.classList.remove('open');
+    readerOverlay.setAttribute('aria-hidden', 'true');
     document.body.style.overflow = '';
+    setPageInert(false);
+    document.title = BASE_TITLE;
+
+    const isDeepLinked = Boolean(getPostIdFromLocation());
+    if (!fromHistory && window.history.state && window.history.state.postId) {
+      // Pop our own pushed entry; popstate/hashchange then cleans up the URL.
+      window.history.back();
+    } else if (isDeepLinked) {
+      window.history.replaceState(null, '', window.location.pathname + window.location.search);
+    }
+
+    const focusTarget = lastFocusedElement && document.contains(lastFocusedElement)
+      ? lastFocusedElement
+      : FALLBACK_FOCUS();
+    lastFocusedElement = null;
+    if (focusTarget && typeof focusTarget.focus === 'function') {
+      focusTarget.focus({ preventScroll: true });
+    }
   }
 
-  if (readerCloseBtn) readerCloseBtn.addEventListener('click', closeReader);
+  function syncReaderWithLocation() {
+    const id = getPostIdFromLocation();
+    const isOpen = Boolean(readerOverlay && readerOverlay.classList.contains('open'));
+    if (id && !isOpen) {
+      openReader(id, { fromHistory: true });
+    } else if (!id && isOpen) {
+      closeReader({ fromHistory: true });
+    }
+  }
+
+  if (readerCloseBtn) readerCloseBtn.addEventListener('click', () => closeReader());
   if (readerOverlay) {
+    readerOverlay.setAttribute('aria-hidden', 'true');
     readerOverlay.addEventListener('click', (e) => {
       if (e.target === readerOverlay) closeReader();
     });
@@ -242,6 +329,15 @@
   document.addEventListener('keydown', (e) => {
     if (e.key === 'Escape') closeReader();
   });
+  window.addEventListener('popstate', syncReaderWithLocation);
+  window.addEventListener('hashchange', syncReaderWithLocation);
+
+  function bindCardButtons(container) {
+    if (!container) return;
+    container.querySelectorAll('.card-open').forEach((btn) => {
+      btn.addEventListener('click', () => openReader(btn.dataset.postId));
+    });
+  }
 
   // Render Featured Post
   function renderFeatured() {
@@ -249,8 +345,8 @@
     if (!featured || !featuredContainer) return;
 
     featuredContainer.innerHTML = `
-      <article class="featured-card" data-post-id="${featured.id}" tabindex="0" role="button" aria-label="Read featured post: ${featured.title}">
-        <img src="${featured.image}" alt="${featured.title}">
+      <article class="featured-card">
+        <img src="${featured.image}" alt="${featured.title}" decoding="async" fetchpriority="high">
         <div class="featured-scrim" aria-hidden="true"></div>
         <div class="featured-content">
           <div class="featured-text">
@@ -258,7 +354,7 @@
               <span class="pill-live">Featured</span>
               <span>${featured.category} &bull; ${featured.date} &bull; ${featured.readTime}</span>
             </div>
-            <h1 class="featured-title">${featured.title}</h1>
+            <h1 class="featured-title"><button type="button" class="card-open featured-open" data-post-id="${featured.id}" aria-haspopup="dialog">${featured.title}</button></h1>
             <p class="featured-excerpt">${featured.excerpt}</p>
           </div>
           <span class="featured-arrow" aria-hidden="true"><i class="bi bi-arrow-right"></i></span>
@@ -266,14 +362,15 @@
       </article>
     `;
 
-    const card = featuredContainer.querySelector('.featured-card');
-    card.addEventListener('click', () => openReader(featured.id));
-    card.addEventListener('keydown', (e) => {
-      if (e.key === 'Enter' || e.key === ' ') {
-        e.preventDefault();
+    bindCardButtons(featuredContainer);
+
+    const featuredCard = featuredContainer.querySelector('.featured-card');
+    if (featuredCard) {
+      featuredCard.addEventListener('click', (e) => {
+        if (e.target.closest('.card-open')) return;
         openReader(featured.id);
-      }
-    });
+      });
+    }
   }
 
   // Render Posts Grid
@@ -292,7 +389,11 @@
     });
 
     if (filtered.length === 0) {
-      postsGrid.innerHTML = `<div class="empty-state">No posts matched "${searchQuery}". Try another topic or keyword.</div>`;
+      postsGrid.innerHTML = '';
+      const empty = document.createElement('div');
+      empty.className = 'empty-state';
+      empty.textContent = `No posts matched "${searchQuery.trim()}". Try another topic or keyword.`;
+      postsGrid.appendChild(empty);
       if (loadMoreBtn) loadMoreBtn.classList.add('hidden');
       return;
     }
@@ -301,19 +402,19 @@
     postsGrid.innerHTML = toShow
       .map(
         (post) => `
-        <article class="post-card" data-post-id="${post.id}" tabindex="0" role="button" aria-label="Read ${post.title}">
+        <article class="post-card">
           <div class="post-thumb">
-            <img src="${post.image}" alt="${post.title}" loading="lazy">
+            <img src="${post.image}" alt="${post.title}" loading="lazy" decoding="async">
             <span class="post-cat-tag">${post.category}</span>
           </div>
           <div class="post-body">
             <div class="post-title-row">
-              <h3 class="post-title">${post.title}</h3>
+              <h3 class="post-title"><button type="button" class="card-open post-open" data-post-id="${post.id}" aria-haspopup="dialog">${post.title}</button></h3>
               <i class="bi bi-arrow-up-right post-title-arrow" aria-hidden="true"></i>
             </div>
             <p class="post-excerpt">${post.excerpt}</p>
             <div class="post-meta">
-              <img src="assets/img/sherif-portrait-smile.jpg" alt="Sherif Sumaila" class="post-avatar">
+              <img src="assets/img/sherif-portrait-smile.webp" alt="" width="900" height="900" loading="lazy" decoding="async" class="post-avatar">
               <span class="post-author-name">Sherif Sumaila</span>
               <span>&bull;</span>
               <span>${post.date}</span>
@@ -326,28 +427,27 @@
       )
       .join('');
 
-    postsGrid.querySelectorAll('.post-card').forEach((card) => {
-      const id = card.dataset.postId;
-      card.addEventListener('click', () => openReader(id));
-      card.addEventListener('keydown', (e) => {
-        if (e.key === 'Enter' || e.key === ' ') {
-          e.preventDefault();
-          openReader(id);
-        }
-      });
-    });
+    bindCardButtons(postsGrid);
 
     if (loadMoreBtn) {
       loadMoreBtn.classList.toggle('hidden', filtered.length <= visibleCount);
     }
   }
 
+  function setActiveTopic(topic) {
+    activeCategory = topic;
+    topicPills.forEach((p) => {
+      const isActive = p.dataset.topic === topic;
+      p.classList.toggle('active', isActive);
+      p.setAttribute('aria-pressed', String(isActive));
+    });
+  }
+
   // Filter Pills
   topicPills.forEach((pill) => {
     pill.addEventListener('click', () => {
-      activeCategory = pill.dataset.topic || 'All';
+      setActiveTopic(pill.dataset.topic || 'All');
       visibleCount = 6;
-      topicPills.forEach((p) => p.classList.toggle('active', p === pill));
       renderGrid();
     });
   });
@@ -355,12 +455,12 @@
   // Footer topic jump buttons
   document.querySelectorAll('[data-jump-topic]').forEach((btn) => {
     btn.addEventListener('click', () => {
-      const topic = btn.dataset.jumpTopic;
-      activeCategory = topic;
+      setActiveTopic(btn.dataset.jumpTopic);
       visibleCount = 9;
-      topicPills.forEach((p) => p.classList.toggle('active', p.dataset.topic === topic));
       renderGrid();
-      document.getElementById('recentPosts')?.scrollIntoView({ behavior: 'smooth' });
+      document.getElementById('recentPosts')?.scrollIntoView({
+        behavior: prefersReducedMotion ? 'auto' : 'smooth',
+      });
     });
   });
 
@@ -381,12 +481,15 @@
     });
   }
 
-  // Newsletter form
+  // Newsletter form — sends via FormSubmit (AJAX)
   const newsletterForm = document.getElementById('blogNewsletterForm');
   const newsletterEmail = document.getElementById('blogNewsletterEmail');
   const newsletterMsg = document.getElementById('blogNewsletterMsg');
   if (newsletterForm && newsletterEmail && newsletterMsg) {
-    newsletterForm.addEventListener('submit', (e) => {
+    const subscribeBtn = newsletterForm.querySelector('.btn-subscribe');
+    const defaultBtnLabel = subscribeBtn ? subscribeBtn.textContent : 'Subscribe';
+
+    newsletterForm.addEventListener('submit', async (e) => {
       e.preventDefault();
       const val = newsletterEmail.value.trim();
       if (!val || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(val)) {
@@ -394,12 +497,53 @@
         newsletterMsg.textContent = 'Please enter a valid email address.';
         return;
       }
-      newsletterMsg.style.color = '#b4f488';
-      newsletterMsg.textContent = 'You are on the list — thanks for reading!';
-      newsletterEmail.value = '';
+
+      if (subscribeBtn) {
+        subscribeBtn.disabled = true;
+        subscribeBtn.textContent = 'Subscribing...';
+      }
+      newsletterMsg.style.color = '#d4d4d8';
+      newsletterMsg.textContent = 'Adding you to the list...';
+
+      try {
+        const response = await fetch('https://formsubmit.co/ajax/sumailasherif@gmail.com', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+          body: JSON.stringify({
+            email: val,
+            _subject: 'New blog newsletter subscriber',
+            _template: 'table',
+            _captcha: 'false',
+          }),
+        });
+        let payload = null;
+        try {
+          payload = await response.json();
+        } catch (_) {
+          payload = null;
+        }
+        if (!(response.ok && payload && String(payload.success) !== 'false')) {
+          throw new Error('Subscription service unavailable');
+        }
+        newsletterMsg.style.color = '#b4f488';
+        newsletterMsg.textContent = 'Thanks for subscribing — occasional posts only, no spam.';
+        newsletterEmail.value = '';
+      } catch (err) {
+        newsletterMsg.style.color = '#fca5a5';
+        newsletterMsg.textContent = "Couldn't subscribe right now — email sumailasherif@gmail.com and I'll add you.";
+      } finally {
+        if (subscribeBtn) {
+          subscribeBtn.disabled = false;
+          subscribeBtn.textContent = defaultBtnLabel;
+        }
+      }
     });
   }
 
   renderFeatured();
   renderGrid();
+
+  // Open a post directly when arriving via a shared #post/<id> link
+  const initialPostId = getPostIdFromLocation();
+  if (initialPostId) openReader(initialPostId, { fromHistory: true });
 })();
