@@ -1851,6 +1851,296 @@ body.modal-open {
   max-width: 740px;
 }
 
+/* =========================================================
+Experience — Bento Showcase (replaces CV-style timeline)
+========================================================= */
+.xp-grid {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  gap: 20px;
+}
+
+.xp-span-7 { grid-column: span 7; }
+.xp-span-5 { grid-column: span 5; }
+.xp-span-4 { grid-column: span 4; }
+
+.xp-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+  min-height: 252px;
+  padding: 26px;
+  border-radius: 24px;
+  background: #f5f6f8;
+  border: 1px solid rgba(15, 23, 42, 0.05);
+  overflow: hidden;
+  isolation: isolate;
+  transition:
+    transform 0.42s var(--ease-editorial),
+    box-shadow 0.42s var(--ease-editorial),
+    border-color 0.3s ease;
+}
+
+.xp-card.reveal.is-visible:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 28px 52px -24px rgba(15, 23, 42, 0.24);
+}
+
+.xp-white {
+  background: #ffffff;
+  border-color: var(--border-light);
+  box-shadow: 0 10px 30px -20px rgba(15, 23, 42, 0.14);
+}
+
+.xp-soft {
+  background: #f5f6f8;
+}
+
+.xp-lilac {
+  background: linear-gradient(155deg, #f4f5ff 0%, #e6e9ff 100%);
+  border-color: rgba(20, 20, 250, 0.1);
+}
+
+.xp-feature {
+  min-height: 372px;
+  padding: 30px;
+  gap: 24px;
+}
+
+.xp-card-dark {
+  background:
+    radial-gradient(90% 100% at 100% 0%, rgba(180, 244, 136, 0.24) 0%, rgba(180, 244, 136, 0) 56%),
+    linear-gradient(160deg, #131a10 0%, #070907 100%);
+  border-color: rgba(255, 255, 255, 0.09);
+  color: #ffffff;
+}
+
+.xp-card-cobalt {
+  background:
+    radial-gradient(85% 95% at 100% 0%, rgba(180, 244, 136, 0.26) 0%, rgba(180, 244, 136, 0) 50%),
+    radial-gradient(130% 130% at 0% 100%, #3d3dff 0%, #1414fa 46%, #0c0cb4 100%);
+  border-color: rgba(255, 255, 255, 0.14);
+  color: #ffffff;
+}
+
+.xp-card-dark.reveal.is-visible:hover,
+.xp-card-cobalt.reveal.is-visible:hover {
+  box-shadow: 0 32px 62px -26px rgba(8, 8, 30, 0.6);
+}
+
+/* Decorative ring detail on the two feature cards */
+.xp-card-dark::before,
+.xp-card-cobalt::before {
+  content: "";
+  position: absolute;
+  right: -74px;
+  bottom: -118px;
+  width: 250px;
+  height: 250px;
+  border-radius: 50%;
+  border: 1px solid rgba(255, 255, 255, 0.13);
+  z-index: -1;
+  pointer-events: none;
+}
+
+.xp-top {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 14px;
+}
+
+.xp-top-meta {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 8px;
+  text-align: right;
+}
+
+.xp-logo {
+  width: 48px;
+  height: 48px;
+  border-radius: 14px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  flex-shrink: 0;
+  padding: 5px;
+  border: 1px solid var(--border-light);
+  background: #ffffff;
+  box-shadow: 0 6px 16px rgba(10, 10, 10, 0.08);
+  transition: transform 0.35s var(--ease-editorial);
+}
+
+.xp-feature .xp-logo {
+  width: 58px;
+  height: 58px;
+  border-radius: 16px;
+  padding: 6px;
+}
+
+.xp-card:hover .xp-logo {
+  transform: rotate(-3deg) scale(1.04);
+}
+
+.xp-logo img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  display: block;
+}
+
+.xp-logo.exp-logo-light,
+.xp-logo.exp-logo-dark,
+.xp-logo.exp-logo-navy,
+.xp-logo.exp-logo-blue,
+.xp-logo.exp-logo-hult-img {
+  border-color: rgba(15, 23, 42, 0.1);
+}
+
+.xp-logo.exp-logo-navy {
+  background: #003566;
+  padding: 4px;
+}
+
+.xp-logo.exp-logo-blue {
+  background: #0052ff;
+  padding: 5px;
+}
+
+.xp-logo.exp-logo-hult-img {
+  width: 76px;
+  padding: 4px;
+  background: linear-gradient(90deg, #ee4b57 0%, #ed277a 52%, #eb1082 100%);
+  border-color: rgba(255, 255, 255, 0.45);
+}
+
+.xp-tag {
+  display: inline-flex;
+  align-items: center;
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: rgba(10, 10, 10, 0.06);
+  color: #3f434e;
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.xp-tag-lime {
+  background: #b4f488;
+  color: #0b0f0a;
+}
+
+.xp-tag-cobalt {
+  background: #eef0ff;
+  color: var(--accent-cobalt);
+}
+
+.xp-date {
+  font-size: 0.76rem;
+  font-weight: 500;
+  color: var(--ink-muted);
+  white-space: nowrap;
+}
+
+.xp-card-dark .xp-date,
+.xp-card-cobalt .xp-date {
+  color: rgba(255, 255, 255, 0.88);
+}
+
+.xp-main {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.xp-feature .xp-foot {
+  margin-top: auto;
+}
+
+.xp-name {
+  font-size: clamp(1.15rem, 1.4vw, 1.34rem);
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  line-height: 1.16;
+  color: inherit;
+  text-wrap: balance;
+}
+
+.xp-feature .xp-name {
+  font-size: clamp(1.9rem, 3.1vw, 2.6rem);
+  letter-spacing: -0.045em;
+  line-height: 1.02;
+}
+
+.xp-name em {
+  font-family: "Instrument Serif", Georgia, serif;
+  font-style: italic;
+  font-weight: 400;
+  letter-spacing: -0.015em;
+  color: #b4f488;
+}
+
+.xp-role {
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+  color: var(--accent-cobalt);
+}
+
+.xp-card-dark .xp-role,
+.xp-card-cobalt .xp-role {
+  color: #b4f488;
+}
+
+.xp-desc {
+  margin-top: 4px;
+  font-size: 0.93rem;
+  line-height: 1.62;
+  color: var(--ink-secondary);
+  max-width: 54ch;
+}
+
+.xp-card-dark .xp-desc,
+.xp-card-cobalt .xp-desc {
+  color: rgba(255, 255, 255, 0.88);
+}
+
+.xp-feature .xp-desc {
+  font-size: 1rem;
+  line-height: 1.66;
+  max-width: 50ch;
+}
+
+.xp-foot {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 18px;
+  padding-top: 16px;
+  border-top: 1px solid rgba(255, 255, 255, 0.2);
+  font-size: 0.78rem;
+  font-weight: 500;
+  color: rgba(255, 255, 255, 0.92);
+}
+
+.xp-foot span {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.xp-foot i {
+  font-size: 0.85rem;
+  color: #b4f488;
+}
+
 /* Social Work, Community Impact & Extracurriculars Section */
 .community-section {
   background: var(--bg-white);
@@ -2516,6 +2806,19 @@ body.modal-open {
   .bento-card {
     min-height: 440px;
   }
+
+  .xp-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .xp-span-7 {
+    grid-column: span 2;
+  }
+
+  .xp-span-5,
+  .xp-span-4 {
+    grid-column: span 1;
+  }
 }
 
 @media (max-width: 820px) {
@@ -2588,14 +2891,24 @@ body.modal-open {
     bottom: -8px;
   }
 
-  .exp-row {
+  .xp-grid {
     grid-template-columns: 1fr;
-    gap: 10px;
-    padding: 24px 0;
   }
 
-  .exp-date {
-    padding-top: 0;
+  .xp-span-7,
+  .xp-span-5,
+  .xp-span-4 {
+    grid-column: auto;
+  }
+
+  .xp-card,
+  .xp-feature {
+    min-height: 0;
+  }
+
+  .xp-feature {
+    padding: 24px;
+    gap: 20px;
   }
 
   .exp-logo-frame {
@@ -2643,6 +2956,14 @@ body.modal-open {
   }
   .bento-card:hover,
   .bento-card:focus-within {
+    transform: none;
+  }
+  .xp-card,
+  .xp-card.reveal.is-visible:hover {
+    transition: none;
+    transform: none;
+  }
+  .xp-card:hover .xp-logo {
     transform: none;
   }
 }

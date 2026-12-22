@@ -69,7 +69,7 @@
   updateScrollUI();
 
   // 3. Staggered scroll-triggered reveal animations
-  document.querySelectorAll('.projects-bento-grid, .mini-grid, .impact-grid, .extra-grid, .edu-grid, .skills-grid, .conf-grid, .testimonial-grid').forEach((grid) => {
+  document.querySelectorAll('.projects-bento-grid, .xp-grid, .mini-grid, .impact-grid, .extra-grid, .edu-grid, .skills-grid, .conf-grid, .testimonial-grid').forEach((grid) => {
     const cards = grid.querySelectorAll('.reveal');
     cards.forEach((card, index) => {
       card.style.transitionDelay = `${(index % 4) * 70}ms`;
