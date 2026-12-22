@@ -51,7 +51,7 @@
       excerpt: 'Lessons from founding Grabbit Express in Mauritius: battery range, rider schedules, B2B contracts, and why steady volume beats hype.',
       date: '06 Dec 2026',
       readTime: '6 min read',
-      image: 'assets/img/ventureslab.jpg',
+      image: 'assets/img/grabbitblack.webp',
       body: [
         'When you tell people you started a 100% electric last-mile delivery company in Mauritius, the first reaction is always excitement about sustainability. People love the zero-carbon story. And I genuinely care about UN SDGs 7 and 11 — that is why we chose electric bikes from day one.',
         'But on a rainy Tuesday afternoon, climate slogans do not pay for brake pads, rider wages, or battery swaps. Unit economics do.',
@@ -93,7 +93,7 @@
       excerpt: 'What waiting, teaching in Ghana, and watching 70% of my students hit BECE excellence taught me about patience and mastery.',
       date: '16 Nov 2026',
       readTime: '5 min read',
-      image: 'assets/img/reading.webp',
+      image: 'assets/img/aframisco.jpg',
       body: [
         'After finishing high school in Ghana, I did not walk straight into a university lecture hall. For four years, I went back to my alma mater — the African American Islamic Institute — and later Great Eagle Nest Academy, teaching mathematics and computing to junior high students.',
         'If I am being completely honest, there were evenings when watching peers post graduation photos while I was still marking exercise books stung a little. It is easy to convince yourself that you are falling behind when your timeline does not match everyone else’s.',
@@ -113,7 +113,7 @@
       excerpt: 'Highlighting lecture slides feels productive until exam day. Here is why active explanation changes how you learn.',
       date: '04 Nov 2026',
       readTime: '5 min read',
-      image: 'assets/img/devconference.webp',
+      image: 'assets/img/loudicles.jpg',
       body: [
         'Almost every university student knows the illusion of competence: you read a chapter twice, highlight half the page in bright yellow, nod along to a YouTube video, and walk into the exam hall feeling ready — only to freeze on the very first open-ended question.',
         'Recognition is not understanding. Seeing a formula and saying "oh yeah, I remember that" uses a completely different mental muscle than reconstructing the idea from scratch.',
@@ -152,7 +152,7 @@
       excerpt: 'Notes from running a 5-session masterclass series and mentoring student founders at ALCHE.',
       date: '10 Oct 2026',
       readTime: '5 min read',
-      image: 'assets/img/bold.webp',
+      image: 'assets/img/hultprize-alche.jpg',
       body: [
         'Serving as Campus Director for Hult Prize at ALCHE this year has put me in the room with dozens of ambitious student teams. Watching teams move from a rough hallway idea to standing in front of judges has made a few patterns painfully clear.',
         '<h3>1. Talk to ten real users before touching Figma</h3>',
