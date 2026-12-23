@@ -70,3 +70,17 @@ git push
 - Project images are lazy-loaded below the fold; the first two previews load eagerly.
 - Fonts come from Google Fonts (Inter 400–800 + Instrument Serif). Everything else is self-hosted.
 - Articles are stored in `POSTS` inside `assets/blog.js`. Each post opens at `blog.html#post/<id>`.
+
+## Photo credits
+
+Several stock photos were added from [Unsplash](https://unsplash.com) under the Unsplash License (free to use, no attribution required — credited here as a courtesy):
+
+| File | Photographer |
+| --- | --- |
+| `blog-electric-delivery.webp` | Rowan Freeman |
+| `blog-study-notes.webp` | Kyle Gregory Devaras |
+| `blog-classroom-math.webp` | Tra Nguyen |
+| `blog-morning-habits.webp` | Aaron Burden |
+| `blog-analytics-charts.webp` | Luke Chesser |
+| `blog-student-pitch.webp` | Alexandre Pellaes |
+| `offline-movies.webp` | Jake Hills |

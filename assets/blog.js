@@ -51,7 +51,7 @@
       excerpt: 'Lessons from founding Grabbit Express in Mauritius: battery range, rider schedules, B2B contracts, and why steady volume beats hype.',
       date: '06 Dec 2026',
       readTime: '6 min read',
-      image: 'assets/img/grabbitblack.webp',
+      image: 'assets/img/blog-electric-delivery.webp',
       body: [
         'When you tell people you started a 100% electric last-mile delivery company in Mauritius, the first reaction is always excitement about sustainability. People love the zero-carbon story. And I genuinely care about UN SDGs 7 and 11 — that is why we chose electric bikes from day one.',
         'But on a rainy Tuesday afternoon, climate slogans do not pay for brake pads, rider wages, or battery swaps. Unit economics do.',
@@ -93,7 +93,7 @@
       excerpt: 'What waiting, teaching in Ghana, and watching 70% of my students hit BECE excellence taught me about patience and mastery.',
       date: '16 Nov 2026',
       readTime: '5 min read',
-      image: 'assets/img/aframisco.jpg',
+      image: 'assets/img/blog-classroom-math.webp',
       body: [
         'After finishing high school in Ghana, I did not walk straight into a university lecture hall. For four years, I went back to my alma mater — the African American Islamic Institute — and later Great Eagle Nest Academy, teaching mathematics and computing to junior high students.',
         'If I am being completely honest, there were evenings when watching peers post graduation photos while I was still marking exercise books stung a little. It is easy to convince yourself that you are falling behind when your timeline does not match everyone else’s.',
@@ -113,7 +113,7 @@
       excerpt: 'Highlighting lecture slides feels productive until exam day. Here is why active explanation changes how you learn.',
       date: '04 Nov 2026',
       readTime: '5 min read',
-      image: 'assets/img/loudicles.jpg',
+      image: 'assets/img/blog-study-notes.webp',
       body: [
         'Almost every university student knows the illusion of competence: you read a chapter twice, highlight half the page in bright yellow, nod along to a YouTube video, and walk into the exam hall feeling ready — only to freeze on the very first open-ended question.',
         'Recognition is not understanding. Seeing a formula and saying "oh yeah, I remember that" uses a completely different mental muscle than reconstructing the idea from scratch.',
@@ -133,7 +133,7 @@
       excerpt: 'Why steady daily effort beats 3 a.m. burnout sprints in both faith and software engineering.',
       date: '22 Oct 2026',
       readTime: '4 min read',
-      image: 'assets/img/maison.webp',
+      image: 'assets/img/blog-morning-habits.webp',
       body: [
         'Tech and startup culture loves dramatic stories about 24-hour hackathons and sleeping under desks. I have pulled my share of late nights before pitch deadlines, and I can tell you from experience: most of the code you write at 3 a.m. ends up getting rewritten at 10 a.m.',
         'What actually builds skill, character, and peace of mind is far quieter.',
@@ -152,7 +152,7 @@
       excerpt: 'Notes from running a 5-session masterclass series and mentoring student founders at ALCHE.',
       date: '10 Oct 2026',
       readTime: '5 min read',
-      image: 'assets/img/hultprize-alche.jpg',
+      image: 'assets/img/blog-student-pitch.webp',
       body: [
         'Serving as Campus Director for Hult Prize at ALCHE this year has put me in the room with dozens of ambitious student teams. Watching teams move from a rough hallway idea to standing in front of judges has made a few patterns painfully clear.',
         '<h3>1. Talk to ten real users before touching Figma</h3>',
@@ -173,7 +173,7 @@
       excerpt: 'Exploring why model evaluation is never finished when the loss curve flattens, and how statistical checks expose hidden gaps.',
       date: '29 Sep 2026',
       readTime: '6 min read',
-      image: 'assets/img/zscore.webp',
+      image: 'assets/img/blog-analytics-charts.webp',
       body: [
         'When you train your first machine learning classifier, it is tempting to celebrate the moment your test accuracy crosses 90%. In a toy dataset, that number feels like victory. In credit scoring, that single number can hide serious harm.',
         'While researching algorithmic bias in credit scoring — and exploring African AI policy with Divas in AI — I started looking closely at how historical lending data quietly encodes old inequalities.',
