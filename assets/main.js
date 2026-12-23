@@ -601,23 +601,32 @@
     }
   }
 
+  let modalHideTimer = null;
+
   function openProjectModal(projectId) {
     if (!modal) return;
     const idx = PROJECTS_DATA.findIndex((p) => p.id === projectId);
     if (idx === -1) return;
 
+    if (modalHideTimer) {
+      clearTimeout(modalHideTimer);
+      modalHideTimer = null;
+    }
+
     lastFocusedElement = document.activeElement;
     renderProjectModal(idx, false);
 
-    modal.classList.add('is-open');
+    // Un-hide, flush styles, then add the class so the open transition still
+    // plays (the native hidden attr is the no-CSS fallback).
+    modal.hidden = false;
     modal.setAttribute('aria-hidden', 'false');
     document.body.classList.add('modal-open');
     setPageInert(true);
     if (lenis) lenis.stop();
+    void modal.offsetWidth;
+    modal.classList.add('is-open');
 
-    requestAnimationFrame(() => {
-      if (modalCloseBtn) modalCloseBtn.focus({ preventScroll: true });
-    });
+    if (modalCloseBtn) modalCloseBtn.focus({ preventScroll: true });
   }
 
   function closeProjectModal() {
@@ -627,6 +636,11 @@
     document.body.classList.remove('modal-open');
     setPageInert(false);
     if (lenis) lenis.start();
+
+    if (modalHideTimer) clearTimeout(modalHideTimer);
+    modalHideTimer = setTimeout(() => {
+      if (!modal.classList.contains('is-open')) modal.hidden = true;
+    }, 380);
 
     if (lastFocusedElement && typeof lastFocusedElement.focus === 'function') {
       lastFocusedElement.focus({ preventScroll: true });

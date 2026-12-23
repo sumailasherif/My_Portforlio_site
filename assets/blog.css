@@ -604,6 +604,11 @@
   padding: clamp(16px, 4vw, 48px) 16px;
 }
 
+/* Native fallback: keeps the article reader hidden even if CSS fails to load */
+.reader-overlay[hidden] {
+  display: none;
+}
+
 .reader-overlay.open {
   display: flex;
 }

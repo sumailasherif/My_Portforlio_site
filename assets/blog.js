@@ -224,6 +224,7 @@
   }
 
   let lastFocusedElement = null;
+  let readerHideTimer = null;
   const FALLBACK_FOCUS = () => featuredContainer?.querySelector('.card-open') || searchInput || null;
 
   function postHash(id) {
@@ -259,7 +260,14 @@
     renderReaderContent(post);
 
     if (!wasOpen) {
+      if (readerHideTimer) {
+        clearTimeout(readerHideTimer);
+        readerHideTimer = null;
+      }
       lastFocusedElement = fromHistory ? null : document.activeElement;
+      // Un-hide first, flush styles, then add the class so the sheet can still animate
+      readerOverlay.hidden = false;
+      void readerOverlay.offsetWidth;
       readerOverlay.classList.add('open');
       readerOverlay.setAttribute('aria-hidden', 'false');
       readerOverlay.scrollTop = 0;
@@ -291,6 +299,11 @@
     document.body.style.overflow = '';
     setPageInert(false);
     document.title = BASE_TITLE;
+
+    if (readerHideTimer) clearTimeout(readerHideTimer);
+    readerHideTimer = setTimeout(() => {
+      if (!readerOverlay.classList.contains('open')) readerOverlay.hidden = true;
+    }, 300);
 
     const isDeepLinked = Boolean(getPostIdFromLocation());
     if (!fromHistory && window.history.state && window.history.state.postId) {

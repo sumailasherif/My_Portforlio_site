@@ -1017,6 +1017,11 @@ body.modal-open {
   transition: visibility 0s linear 0s;
 }
 
+/* Native fallback: keeps the case-study sheet hidden even if CSS fails to load */
+.project-modal[hidden] {
+  display: none;
+}
+
 .project-modal-backdrop {
   position: absolute;
   inset: 0;
